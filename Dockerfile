@@ -13,10 +13,10 @@
 #   docker build --target dev  -t critter:dev  .
 
 ############################  base  ############################
-FROM php:8.4-fpm-alpine AS base
+FROM php:8.4.28-fpm-alpine3.25 AS base
 
 # PHP extensions via the well-maintained installer (handles build deps cleanly).
-COPY --from=mlocati/php-extension-installer:latest /usr/bin/install-php-extensions /usr/bin/
+COPY --from=mlocati/php-extension-installer:2.13.4 /usr/bin/install-php-extensions /usr/bin/
 RUN install-php-extensions \
         pdo_pgsql \
         intl \
