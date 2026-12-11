@@ -9,7 +9,7 @@ on:
 
 env:
   REGISTRY: harbor.nordicfuzzcon.com
-  IMAGE_NAME: nordicfuzzcon/crittersystem2.0
+  IMAGE_NAME: library/crittersystem2.0
 
 jobs:
   build:
