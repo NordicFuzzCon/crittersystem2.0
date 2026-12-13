@@ -49,9 +49,11 @@ final class DepartmentMemberController extends AbstractController
 
         if (!$user instanceof User || $position === null) {
             $this->addFlash('danger', new TranslatableMessage('department.flash.pick_user_position'));
-        } elseif ($user->isSsoManaged()) {
-            $this->addFlash('danger', new TranslatableMessage('department.flash.sso_add'));
-        } else {
+        } 
+        // elseif ($user->isSsoManaged()) {
+        //     $this->addFlash('danger', new TranslatableMessage('department.flash.sso_add'));
+        // } 
+        else {
             $this->members->setPosition($department, $user, $position);
             $this->addFlash('success', new TranslatableMessage('department.flash.added', ['%name%' => $user->getName(), '%position%' => lcfirst($position->label())]));
         }
@@ -66,12 +68,12 @@ final class DepartmentMemberController extends AbstractController
         $position = DepartmentPosition::tryFrom($request->request->getString('position'));
 
         if ($this->valid($request, 'position', $department, $userId) && $position !== null) {
-            if ($userId->isSsoManaged()) {
-                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_position'));
-            } else {
+            // if ($userId->isSsoManaged()) {
+            //     $this->addFlash('danger', new TranslatableMessage('department.flash.sso_position'));
+            // } else {
                 $this->members->setPosition($department, $userId, $position);
                 $this->addFlash('success', new TranslatableMessage('department.flash.now_position', ['%name%' => $userId->getName(), '%position%' => lcfirst($position->label())]));
-            }
+            // }
         }
 
         return $this->back($department);
