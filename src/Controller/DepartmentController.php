@@ -133,7 +133,7 @@ final class DepartmentController extends AbstractController
 
         $matches = array_filter(
             $this->users->searchByName($q),
-            static fn (User $user): bool => !isset($seen[$user->getId()]),
+            static fn (User $user): bool => !isset($seen[$user->getId()]) /*&& !$user->isSsoManaged()*/,
         );
 
         return new JsonResponse($formatter->results($matches));
