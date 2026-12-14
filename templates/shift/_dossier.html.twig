@@ -204,7 +204,7 @@
 {% endif %}
 
 {# Every link is gated on the privilege its destination enforces, so none of them can lead to a 403. #}
-{% if canSeeStaffing or canEditShift %}
+{% if canSeeStaffing or canEditShift or canCopyShift %}
   {{ d.card_start('shift.dossier.actions'|trans) }}
     <div class="d-flex flex-wrap gap-2">
       {% if canSeeStaffing %}
@@ -212,6 +212,44 @@
       {% endif %}
       {% if canEditShift %}
         <a class="btn btn-outline-secondary" href="{{ path('app_manage_shift_edit', {id: shift.uuid}) }}">{{ 'shift.dossier.action.edit'|trans }}</a>
+      {% endif %}
+      {% if canCopyShift %}
+        <div class="d-inline-flex align-items-center"
+             data-controller="shift-copy"
+             data-shift-copy-title-value="{{ shift.title ? shift.title : '-' }}"
+             data-shift-copy-time-value="{{ shift.startsAt|app_datetime }} - {{ shift.endsAt|app_time }} ({{ shift.durationHours }}h)"
+             data-shift-copy-location-value="{{ shift.location ? shift.location.fullName : '-' }}"
+             data-shift-copy-description-value="{{ shift.description }}"
+             data-shift-copy-contact-value="{{ managers|length > 0 ? managers|map(m => m|display_name)|join(', ') : '-' }}"
+             data-shift-copy-amount-value="{{ shiftAmountNeeded ?? '-' }}"
+             data-shift-copy-uuid-value="{{ shift.uuid }}"
+             data-shift-copy-success-message-value="{{ 'shift.dossier.copy.success.message'|trans }}"
+             data-shift-copy-failed-message-value="{{ 'shift.dossier.copy.failure.message'|trans }}">
+          <button type="button" class="btn btn-outline-secondary"
+                  data-action="click->shift-copy#copy">
+            {{ 'shift.dossier.action.copy'|trans }}
+          </button>
+          <span class="visually-hidden" aria-live="polite"
+                data-shift-copy-target="status"></span>
+          <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+            <div data-shift-copy-target="successToast">
+              {{ n.toast(
+                'shift-copy-success-' ~ shift.uuid,
+                'shift.dossier.copy.success.title'|trans,
+                'shift.dossier.copy.success.message'|trans,
+                {type: 'success'}
+              ) }}
+            </div>
+            <div data-shift-copy-target="failureToast">
+              {{ n.toast(
+                'shift-copy-failure-' ~ shift.uuid,
+                'shift.dossier.copy.failure.title'|trans,
+                'shift.dossier.copy.failure.message'|trans,
+                {type: 'danger'}
+              ) }}
+            </div>
+          </div>
+        </div>
       {% endif %}
     </div>
   {{ d.card_end() }}
