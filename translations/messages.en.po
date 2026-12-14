@@ -990,7 +990,7 @@ msgid "backstage.hours.night"
 msgstr "Night (×2)"
 
 msgid "backstage.hours.worklog"
-msgstr "Worklog"
+msgstr "Manual work"
 
 msgid "backstage.label.qty"
 msgstr "Qty"
@@ -1284,7 +1284,7 @@ msgid "call.flash.sent"
 msgstr "Call for help sent."
 
 msgid "call.page.subtitle"
-msgstr "Tasks calling for help you can jump on right now."
+msgstr "Open cases calling for help you can jump on right now."
 
 msgid "call.slots_remaining"
 msgstr "%count% slot(s) left"
@@ -3147,7 +3147,7 @@ msgid "manage.index.card.shift_tasks.desc"
 msgstr "Categories and templates for tasks."
 
 msgid "manage.index.card.shift_tasks.title"
-msgstr "Task Tasks"
+msgstr "Task Types"
 
 msgid "manage.index.card.shifts.desc"
 msgstr "Scheduled work and staffing needs."
@@ -3195,7 +3195,7 @@ msgid "manage.index.card.worklogs.desc"
 msgstr "Manual hour entries for volunteers."
 
 msgid "manage.index.card.worklogs.title"
-msgstr "Worklogs"
+msgstr "Manual works"
 
 msgid "manage.index.empty.message"
 msgstr "You do not have permission to manage any resources."
@@ -3708,7 +3708,7 @@ msgid "manage.shift.field.require_checkin.label"
 msgstr "Require check-in (Setup/Teardown)"
 
 msgid "manage.shift.field.shift_task.label"
-msgstr "Task Task"
+msgstr "Task Type"
 
 msgid "manage.shift.field.starts_at.label"
 msgstr "Starts at"
@@ -3912,16 +3912,16 @@ msgid "manage.shift_task.flash.updated"
 msgstr "Task task \"%name%\" updated."
 
 msgid "manage.shift_task.form.heading_edit"
-msgstr "Edit task task"
+msgstr "Edit task type"
 
 msgid "manage.shift_task.form.heading_new"
-msgstr "New task task"
+msgstr "New task type"
 
 msgid "manage.shift_task.page.subtitle"
 msgstr "Categories and templates for tasks."
 
 msgid "manage.shift_task.page.title"
-msgstr "Task Tasks"
+msgstr "Task Types"
 
 msgid "manage.shift_task.table.visibility"
 msgstr "Visibility"
@@ -4323,19 +4323,19 @@ msgid "manage.volunteer_type.table.flags"
 msgstr "Flags"
 
 msgid "manage.worklog.action.back"
-msgstr "← Back to worklogs"
+msgstr "← Back to manual works"
 
 msgid "manage.worklog.action.new"
-msgstr "+ New worklog"
+msgstr "+ New manual work"
 
 msgid "manage.worklog.confirm.delete"
-msgstr "Delete this worklog?"
+msgstr "Delete this manual work?"
 
 msgid "manage.worklog.empty.message"
 msgstr "Record hours for work not tracked through tasks."
 
 msgid "manage.worklog.empty.title"
-msgstr "No worklogs yet"
+msgstr "No manual works yet"
 
 msgid "manage.worklog.field.comment.label"
 msgstr "Comment"
@@ -4347,19 +4347,19 @@ msgid "manage.worklog.field.worked_at.label"
 msgstr "Worked at"
 
 msgid "manage.worklog.flash.deleted"
-msgstr "Worklog deleted."
+msgstr "Manual work deleted."
 
 msgid "manage.worklog.flash.logged"
 msgstr "Logged %hours% h for %name%."
 
 msgid "manage.worklog.form.heading_new"
-msgstr "New worklog"
+msgstr "New manual work"
 
 msgid "manage.worklog.page.subtitle"
 msgstr "Manual hour entries for work outside formal tasks."
 
 msgid "manage.worklog.page.title"
-msgstr "Worklogs"
+msgstr "Manual works"
 
 msgid "manage.worklog.table.by"
 msgstr "By"
@@ -4941,7 +4941,7 @@ msgid "planner.field.require_checkin"
 msgstr "Require check-in (Setup/Teardown)"
 
 msgid "planner.field.shift_task"
-msgstr "Task Task"
+msgstr "Task Type"
 
 msgid "planner.field.starts"
 msgstr "Starts"
@@ -5094,7 +5094,7 @@ msgid "planner.panel.batch.shifts"
 msgstr "shifts"
 
 msgid "planner.panel.batch.task_help"
-msgstr "Replaces the task task on every selected task, including those that already have one."
+msgstr "Replaces the task type on every selected task, including those that already have one."
 
 msgid "planner.panel.batch.task_unchanged"
 msgstr "Leave unchanged"
@@ -5127,16 +5127,16 @@ msgid "planner.table.shift"
 msgstr "Task"
 
 msgid "planner.task_picker.blank"
-msgstr "Give the new task task a name."
+msgstr "Give the new task type a name."
 
 msgid "planner.task_picker.failed"
-msgstr "The task task could not be created."
+msgstr "The task type could not be created."
 
 msgid "planner.task_picker.none_yet"
-msgstr "This department has no task tasks yet. Create one with + before adding tasks."
+msgstr "This department has no task types yet. Create one with + before adding tasks."
 
 msgid "planner.task_picker.placeholder"
-msgstr "Select a task task"
+msgstr "Select a task type"
 
 msgid "planner.toolbar.aria"
 msgstr "Planner actions"
@@ -5148,7 +5148,7 @@ msgid "planner.toolbar.draft_other"
 msgstr "drafts"
 
 msgid "planner.toolbar.new_task_aria"
-msgstr "Create a task task for this department"
+msgstr "Create a task type for this department"
 
 msgid "planner.toolbar.new_task_help"
 msgstr "Available when planning tasks for this department."
@@ -5160,7 +5160,7 @@ msgid "planner.toolbar.new_task_submit"
 msgstr "Create task"
 
 msgid "planner.toolbar.new_task_title"
-msgstr "New task task for %name%"
+msgstr "New task type for %name%"
 
 msgid "planner.wizard.action.generate"
 msgstr "Generate draft tasks"
@@ -5193,7 +5193,7 @@ msgid "planner.wizard.title_department"
 msgstr "Task Wizard - %name%"
 
 msgid "profile.action.add_worklog"
-msgstr "Add worklog"
+msgstr "Add manual work"
 
 msgid "profile.ban.threshold_label"
 msgstr "No-shows counting toward the ban threshold:"
@@ -5214,10 +5214,10 @@ msgid "profile.card.volunteer_types"
 msgstr "Roles"
 
 msgid "profile.card.work_history"
-msgstr "Work history"
+msgstr "Task history"
 
 msgid "profile.confirm.delete_worklog"
-msgstr "Delete this worklog entry?"
+msgstr "Delete this manual work entry?"
 
 msgid "profile.empty.ban_history"
 msgstr "No ban history."
@@ -5235,10 +5235,10 @@ msgid "profile.empty.none_yet"
 msgstr "None yet."
 
 msgid "profile.empty.work.message"
-msgstr "Tasks and worklog entries will appear here."
+msgstr "Tasks and manual work entries will appear here."
 
 msgid "profile.empty.work.title"
-msgstr "No work yet"
+msgstr "No tasks done yet"
 
 msgid "profile.field.checked_in"
 msgstr "Checked in"
@@ -5370,10 +5370,10 @@ msgid "profile.work_history.no_permission"
 msgstr "You do not have permission to view this user's task history."
 
 msgid "profile.worklog.by"
-msgstr "Worklog · by %name%"
+msgstr "Manual work · by %name%"
 
 msgid "profile.worklog.label"
-msgstr "Worklog"
+msgstr "Manual work"
 
 msgid "profile.worklog.locked"
 msgstr "Locked - contact %name%"
@@ -5388,7 +5388,7 @@ msgid "profile.worklog_modal.hours"
 msgstr "Hours"
 
 msgid "profile.worklog_modal.title"
-msgstr "Add worklog hours"
+msgstr "Add manual work hours"
 
 msgid "profile.worklog_modal.worked_at"
 msgstr "Worked at"
@@ -5865,7 +5865,7 @@ msgid "shift_manager.action.manage.title"
 msgstr "Manage tasks"
 
 msgid "shift_manager.action.overview.text"
-msgstr "Your applications, assignments and worklog."
+msgstr "Your applications, assignments and manual work."
 
 msgid "shift_manager.action.overview.title"
 msgstr "My tasks & duties"
@@ -6006,7 +6006,7 @@ msgid "shift_manager.wizard.flash.invalid_token"
 msgstr "Invalid form token."
 
 msgid "shift_manager.wizard.flash.task_required"
-msgstr "Pick a task task; the wizard cannot generate tasks without one."
+msgstr "Pick a task type; the wizard cannot generate tasks without one."
 
 msgid "staff.action.back_overview"
 msgstr "← Staff overview"
@@ -6450,22 +6450,22 @@ msgid "worklog.action.back_to_profile"
 msgstr "← Profile"
 
 msgid "worklog.flash.add_failed"
-msgstr "Could not add the worklog entry."
+msgstr "Could not add the manual work entry."
 
 msgid "worklog.flash.added"
-msgstr "Worklog entry added."
+msgstr "Manual work entry added."
 
 msgid "worklog.flash.deleted"
-msgstr "Worklog entry deleted."
+msgstr "Manual work entry deleted."
 
 msgid "worklog.flash.updated"
-msgstr "Worklog entry updated."
+msgstr "Manual work entry updated."
 
 msgid "worklog.page.edit_heading"
-msgstr "Edit worklog entry"
+msgstr "Edit manual work entry"
 
 msgid "worklog.page.edit_title"
-msgstr "Edit worklog"
+msgstr "Edit manual work"
 
 msgid "ui.feedback.button"
 msgstr "Feedback"
