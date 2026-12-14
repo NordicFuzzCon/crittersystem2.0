@@ -32,6 +32,7 @@ final class OperationsConfigController extends AbstractController
             $this->store->set(EventConfigStore::KEY_BAN_NOSHOW_THRESHOLD, $data->noShowThreshold);
             $this->store->set(EventConfigStore::KEY_BAN_SCREEN_MESSAGE, $data->banScreenMessage);
             $this->store->set(EventConfigStore::KEY_MESSAGES_ENABLED, $data->messagesEnabled);
+            $this->store->set(EventConfigStore::KEY_CHECKIN_REQUIRED, $data->checkinRequired);
             $this->store->set(EventConfigStore::KEY_INFODESK_WELCOME, $data->infoDeskWelcome);
             $this->store->set(EventConfigStore::KEY_INFODESK_FINALIZATION, $data->infoDeskFinalization);
             $this->store->set(EventConfigStore::KEY_INFODESK_CLAIM_TIMEOUT, $data->infoDeskClaimTimeout);
@@ -82,6 +83,7 @@ final class OperationsConfigController extends AbstractController
         $data->noShowThreshold = $store->getInt(EventConfigStore::KEY_BAN_NOSHOW_THRESHOLD, EventConfigStore::DEFAULT_BAN_NOSHOW_THRESHOLD);
         $data->banScreenMessage = $store->get(EventConfigStore::KEY_BAN_SCREEN_MESSAGE, EventConfigStore::DEFAULT_BAN_SCREEN_MESSAGE);
         $data->messagesEnabled = $store->getBool(EventConfigStore::KEY_MESSAGES_ENABLED, true);
+        $data->checkinRequired = $store->getBool(EventConfigStore::KEY_CHECKIN_REQUIRED, EventConfigStore::DEFAULT_CHECKIN_REQUIRED);
         $data->infoDeskWelcome = $store->get(EventConfigStore::KEY_INFODESK_WELCOME, EventConfigStore::DEFAULT_INFODESK_WELCOME);
         $data->infoDeskFinalization = $store->get(EventConfigStore::KEY_INFODESK_FINALIZATION, EventConfigStore::DEFAULT_INFODESK_FINALIZATION);
         $data->infoDeskClaimTimeout = $store->getInt(EventConfigStore::KEY_INFODESK_CLAIM_TIMEOUT, EventConfigStore::DEFAULT_INFODESK_CLAIM_TIMEOUT);

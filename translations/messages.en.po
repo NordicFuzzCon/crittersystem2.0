@@ -3500,6 +3500,9 @@ msgstr "Message edit window (seconds)"
 msgid "manage.operations_config.field.messages_enabled.label"
 msgstr "Enable the messaging feature"
 
+msgid "manage.operations_config.field.checkin_required.label"
+msgstr "Enable the checkin feature"
+
 msgid "manage.operations_config.field.night_end.label"
 msgstr "Night bonus end hour (0-24)"
 
