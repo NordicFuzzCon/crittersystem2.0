@@ -88,6 +88,7 @@ class EventConfigStore implements ResetInterface
     public const KEY_BAN_NOSHOW_THRESHOLD = 'ban.noshow_threshold';
     public const KEY_BAN_SCREEN_MESSAGE = 'ban.screen_message';
     public const KEY_MESSAGES_ENABLED = 'messages.enabled';
+    public const KEY_CHECKIN_REQUIRED = 'shift.checkin_required';
     public const KEY_INFODESK_WELCOME = 'infodesk.welcome_message';
     public const KEY_INFODESK_FINALIZATION = 'infodesk.finalization_message';
     public const KEY_INFODESK_CLAIM_TIMEOUT = 'infodesk.claim_timeout';
@@ -160,6 +161,7 @@ class EventConfigStore implements ResetInterface
     public const DEFAULT_SESSION_IDLE_MINUTES = 60;      // minutes without a request
     public const DEFAULT_CHECKIN_MESSAGE_EN = 'Please go the info-desk for the Critter Check-in';
     public const DEFAULT_CHECKIN_MESSAGE_DE = 'Bitte gehe zum Info-Desk für den Critter Check-in';
+    public const DEFAULT_CHECKIN_REQUIRED = true;
 
     public const DEFAULT_BOARD_PRE_START_WARN_MIN = 15;        // minutes before start a gap is urgent
     public const DEFAULT_BOARD_MAX_CONTINUOUS_MIN = 360;       // minutes present without a gap

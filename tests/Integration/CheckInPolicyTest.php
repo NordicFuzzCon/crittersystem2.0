@@ -83,6 +83,21 @@ final class CheckInPolicyTest extends DatabaseTestCase
         self::assertFalse($this->policy()->requiresCheckin($shift));
     }
 
+    public function testGlobalSettingCanDisableCheckinRequirement(): void
+    {
+        $this->configureEventDates();
+        $config = static::getContainer()->get(EventConfigStore::class);
+        $config->set(EventConfigStore::KEY_CHECKIN_REQUIRED, false);
+        $config->flush();
+
+        $main = $this->shift('2026-06-06 10:00', override: true);
+        $user = new User();
+
+        self::assertFalse($this->policy()->requiresCheckin($main));
+        self::assertNull($this->policy()->checkInError($main, $user));
+        self::assertTrue($this->policy()->isCheckedIn($user));
+    }
+
     public function testCheckInErrorReflectsArrivalState(): void
     {
         $this->configureEventDates();

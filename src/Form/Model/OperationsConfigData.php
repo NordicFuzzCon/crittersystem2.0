@@ -17,6 +17,8 @@ final class OperationsConfigData
 
     public bool $messagesEnabled = true;
 
+    public bool $checkinRequired = true;
+
     public string $infoDeskWelcome = "";
 
     public string $infoDeskFinalization = "";
