@@ -24,7 +24,7 @@ export default class extends Controller {
         await navigator.clipboard.writeText(this.buildCopyText());
         return true;
       } catch (error) {
-        console.error('Could not copy shift details to clipboard.', error);
+        console.error('Could not copy task details to clipboard.', error);
         return false;
       }
     })();
@@ -36,7 +36,7 @@ export default class extends Controller {
   showToast(target) {
     const toastElement = target.querySelector('.toast');
     if (!toastElement || !window.bootstrap?.Toast) {
-      throw new Error('The shift-copy toast could not be initialized.');
+      throw new Error('The task-copy toast could not be initialized.');
     }
 
     window.bootstrap.Toast.getOrCreateInstance(toastElement).show();
@@ -50,7 +50,7 @@ export default class extends Controller {
       `Task: ${this.descriptionValue}\r\n` +
       `STEW Contact: ${this.contactValue}\r\n` +
       `SOUP Needed: ${this.amountValue}\r\n` +
-      '\r\nPlease make sure to sign-up for this shift using the below link:\r\n' +
+      '\r\nPlease make sure to sign-up for this task using the below link:\r\n' +
       `${window.location.origin}/shifts/${this.uuidValue}`;
   }
 }
