@@ -1688,6 +1688,12 @@ msgstr "Digital ID - %name%"
 msgid "digital_id.verify.verified_at"
 msgstr "Verified at %datetime%"
 
+msgid "digital_id.verify.view_profile"
+msgstr "View full profile"
+
+msgid "digital_id.verify.view_backstage"
+msgstr "View in Backstage"
+
 msgid "erase.confirm.body"
 msgstr "This is irreversible. All your data will be removed."
 
@@ -5194,6 +5200,9 @@ msgstr "Shift Wizard"
 
 msgid "planner.wizard.title_department"
 msgstr "Shift Wizard - %name%"
+
+msgid "profile.header.view_backstage"
+msgstr "View in Backstage"
 
 msgid "profile.action.add_worklog"
 msgstr "Add worklog"
