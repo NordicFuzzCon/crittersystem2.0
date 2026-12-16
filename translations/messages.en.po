@@ -14,6 +14,9 @@ msgstr "Published"
 msgid "shift.dossier.action.details"
 msgstr "Details"
 
+msgid "shift.dossier.action.copy"
+msgstr "Copy task SOUP Den template"
+
 msgid "shift.dossier.action.edit"
 msgstr "Edit task"
 
@@ -25,6 +28,18 @@ msgstr "Manage staffing"
 
 msgid "shift.dossier.actions"
 msgstr "Tools"
+
+msgid "shift.dossier.copy.success.title"
+msgstr "Copied"
+
+msgid "shift.dossier.copy.success.message"
+msgstr "Task SOUP Den template copied to clipboard."
+
+msgid "shift.dossier.copy.failure.title"
+msgstr "Copy failed"
+
+msgid "shift.dossier.copy.failure.message"
+msgstr "Failed to copy. Please try again."
 
 msgid "shift.dossier.audience"
 msgstr "Offered to"
