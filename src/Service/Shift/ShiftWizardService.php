@@ -41,6 +41,8 @@ final class ShiftWizardService
         ?Location $location = null,
         array $neededTypes = [],
         ?User $author = null,
+        ?string $title = null,
+        ?string $description = null
     ): array {
         if ($slotMinutes < PlannerDraftStore::MIN_DURATION_MINUTES) {
             throw new \InvalidArgumentException(\sprintf('Slot duration must be at least %d minutes.', PlannerDraftStore::MIN_DURATION_MINUTES));
@@ -52,7 +54,7 @@ final class ShiftWizardService
         $created = [];
         foreach ($dates as $date) {
             foreach ($this->slotsForDay($date, $startTime, $endTime, $slotMinutes, $tz) as [$start, $end]) {
-                $shift = $this->drafts->createDraft($department, $start, $end, $audience, $task, $location, $author);
+                $shift = $this->drafts->createDraft($department, $start, $end, $audience, $task, $location, $author, $title, $description);
                 foreach ($neededTypes as [$type, $count]) {
                     if ($type instanceof VolunteerType && (int) $count > 0) {
                         $this->drafts->setNeededVolunteerType($shift, $type, (int) $count);

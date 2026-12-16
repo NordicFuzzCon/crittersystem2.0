@@ -128,6 +128,8 @@ final class ShiftWizardController extends AbstractController
                 $location instanceof Location ? $location : null,
                 $needed,
                 $this->getUser() instanceof User ? $this->getUser() : null,
+                trim((string) $request->request->get('title')) ?: null,
+                trim((string) $request->request->get('description')) ?: null,
             );
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('danger', $e->getMessage());
