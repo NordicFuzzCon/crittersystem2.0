@@ -5966,6 +5966,12 @@ msgstr "About %name%"
 msgid "shift_manager.apply.detail.cancel_application"
 msgstr "Cancel my application"
 
+msgid "shift_manager.apply.detail.view_shift"
+msgstr "Open task page"
+
+msgid "shift_manager.apply.detail.manage_needs"
+msgstr "Manage"
+
 msgid "shift_manager.apply.confirm_cancel_group"
 msgstr "This cancels your application for all %count% shifts in the group. Continue?"
 
