@@ -1688,6 +1688,9 @@ msgstr "Digital ID - %name%"
 msgid "digital_id.verify.verified_at"
 msgstr "Verified at %datetime%"
 
+msgid "digital_id.verify.view_profile"
+msgstr "View full profile"
+
 msgid "erase.confirm.body"
 msgstr "This is irreversible. All your data will be removed."
 

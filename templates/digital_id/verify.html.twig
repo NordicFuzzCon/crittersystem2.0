@@ -27,7 +27,11 @@
             </div>
           {% endif %}
 
-          <hr>
+          {% if canViewProfile %}
+            <a href="{{ path('app_profile_show', {'id': user.uuid}) }}" class="btn btn-sm btn-outline-primary mt-3">{{ 'digital_id.verify.view_profile'|trans }}</a>
+          {% endif %}
+
+          <hr class="mt-3 mb-3">
           <div class="small text-muted">{{ 'digital_id.verify.verified_at'|trans({'%datetime%': "now"|app_datetime}) }}</div>
   {{ d.message_card_end() }}
 {% endblock %}
