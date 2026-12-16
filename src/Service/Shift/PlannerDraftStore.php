@@ -78,6 +78,38 @@ final class PlannerDraftStore
     }
 
     /**
+     * Duplicate a shift, creating a new draft shift with the same details.
+     */
+    public function duplicate(
+        Shift $shift,
+        ?User $author = null
+    ): Shift {
+        $duplicate = $this->createDraft(
+            $shift->getDepartment(),
+            $shift->getStartsAt(),
+            $shift->getEndsAt(),
+            $shift->getAudience(),
+            $shift->getShiftTask(),
+            $shift->getLocation(),
+            $author ?? $shift->getCreatedBy(),
+            $shift->getTitle(),
+            $shift->getDescription(),
+        );
+
+        foreach ($shift->getNeededVolunteerTypes() as $need) {
+          $new = new NeededVolunteerType($need->getVolunteerType(), $need->getCount());
+          $duplicate->addNeededVolunteerType($new);
+          $this->em->persist($new);
+        }
+
+        $this->em->flush();
+
+        $this->live->staffingChanged($duplicate);
+
+        return $duplicate;
+    }
+
+    /**
      * Create draft shifts from painted intervals, consolidating overlapping or
      * touching spans into single shifts. Intervals are given as
      * [start, end] pairs; the returned shifts are the merged result.

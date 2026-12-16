@@ -4841,6 +4841,9 @@ msgstr "Delete shift"
 msgid "planner.action.discard_drafts"
 msgstr "Remove draft shifts"
 
+msgid "planner.action.duplicate_shift"
+msgstr "Duplicate Task"
+
 msgid "planner.action.manage_staffing"
 msgstr "Manage staffing (%count%)"
 

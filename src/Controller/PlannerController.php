@@ -638,6 +638,24 @@ final class PlannerController extends AbstractController
     }
 
     /**
+     * Triggered both from the JS grid (a JSON body) and from the panel form (form-encoded), so the
+     * CSRF token is accepted from either.
+     */
+    #[Route('/shift/{id}/duplicate', name: 'app_manage_shifts_planner_duplicate', methods: ['POST'], requirements: ['id' => Requirement::UUID])]
+    public function duplicate(Request $request, #[MapEntity(mapping: ['id' => 'uuid'])] Shift $shift): Response
+    {
+        $this->denyAccessUnlessGranted('shift:manage', $shift->getDepartment());
+        $token = (string) ($request->request->get('_token') ?? $this->payload($request)['_token'] ?? '');
+        if (!$this->isCsrfTokenValid('planner_edit', $token)) {
+            return $this->fail('Invalid token.', 419);
+        }
+
+        $this->drafts->duplicate($shift, $this->user());
+
+        return new JsonResponse(['ok' => true]);
+    }
+
+    /**
      * The shifts named by `ids[]` that this manager may actually plan. Out-of-scope shifts are
      * dropped silently rather than reported, so the response cannot be used to probe which shift
      * uuids exist in departments the caller does not manage.
