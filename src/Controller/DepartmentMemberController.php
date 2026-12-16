@@ -102,12 +102,15 @@ final class DepartmentMemberController extends AbstractController
     public function remove(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
         if ($this->valid($request, 'remove', $department, $userId)) {
-            if ($userId->isSsoManaged()) {
+          /**
+           * Disabled for now as we currently cannot support SSO-Mapped departments.
+           */
+            /* if ($userId->isSsoManaged()) {
                 $this->addFlash('danger', new TranslatableMessage('department.flash.sso_remove'));
-            } else {
+            } else { */
                 $this->members->remove($department, $userId);
                 $this->addFlash('success', new TranslatableMessage('department.flash.removed', ['%name%' => $userId->getName()]));
-            }
+            //}
         }
 
         return $this->back($department);
