@@ -54,6 +54,7 @@ final class ManageOperationsConfigTest extends DatabaseWebTestCase
         $form['operations_config[noShowThreshold]'] = '3';
         $form['operations_config[recommendedMaxHours]'] = '25';
         $form['operations_config[messagesEnabled]']->tick();
+        $form['operations_config[checkinRequired]']->untick();
         $this->client->submit($form);
 
         self::assertResponseRedirects('/manage/operations');
@@ -61,6 +62,7 @@ final class ManageOperationsConfigTest extends DatabaseWebTestCase
         self::assertSame(3, $this->store()->getInt(EventConfigStore::KEY_BAN_NOSHOW_THRESHOLD, 2));
         self::assertSame(25, $this->store()->getInt(EventConfigStore::KEY_HOURS_RECOMMENDED_MAX, 20));
         self::assertTrue($this->store()->getBool(EventConfigStore::KEY_MESSAGES_ENABLED, false));
+        self::assertFalse($this->store()->getBool(EventConfigStore::KEY_CHECKIN_REQUIRED, true));
     }
 
     /**

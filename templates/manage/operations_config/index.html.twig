@@ -29,6 +29,7 @@
 
     <h2 class="h6 mt-2">{{ 'manage.operations_config.section.checkin'|trans }}</h2>
     <div class="row">
+      {{ f.check(form.checkinRequired, {col: 'col-12'}) }}
       {{ f.field(form.checkInMessageEn, {col: 'col-12 col-md-6'}) }}
       {{ f.field(form.checkInMessageDe, {col: 'col-12 col-md-6'}) }}
     </div>

@@ -1688,6 +1688,12 @@ msgstr "Digital ID - %name%"
 msgid "digital_id.verify.verified_at"
 msgstr "Verified at %datetime%"
 
+msgid "digital_id.verify.view_profile"
+msgstr "View full profile"
+
+msgid "digital_id.verify.view_backstage"
+msgstr "View in Backstage"
+
 msgid "erase.confirm.body"
 msgstr "This is irreversible. All your data will be removed."
 
@@ -3500,6 +3506,9 @@ msgstr "Message edit window (seconds)"
 msgid "manage.operations_config.field.messages_enabled.label"
 msgstr "Enable the messaging feature"
 
+msgid "manage.operations_config.field.checkin_required.label"
+msgstr "Enable the checkin feature"
+
 msgid "manage.operations_config.field.night_end.label"
 msgstr "Night bonus end hour (0-24)"
 
@@ -5191,6 +5200,9 @@ msgstr "Task Wizard"
 
 msgid "planner.wizard.title_department"
 msgstr "Task Wizard - %name%"
+
+msgid "profile.header.view_backstage"
+msgstr "View in Backstage"
 
 msgid "profile.action.add_worklog"
 msgstr "Add manual work"

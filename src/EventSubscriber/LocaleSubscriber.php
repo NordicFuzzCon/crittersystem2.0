@@ -35,7 +35,7 @@ final class LocaleSubscriber implements EventSubscriberInterface
     public function __construct(
         private readonly Security $security,
         private readonly TranslatorInterface $translator,
-        array $enabledLocales = ['en', 'de', 'tlh'],
+        array $enabledLocales = ['en'],
     ) {
         $this->enabledLocales = $enabledLocales;
     }

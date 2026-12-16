@@ -37,8 +37,6 @@ final class AccountSettingsType extends AbstractType
             ->add('language', ChoiceType::class, [
                 'choices' => [
                     'settings.language.option.en' => 'en_US',
-                    'settings.language.option.de' => 'de_DE',
-                    'settings.language.option.tlh' => 'tlh',
                 ],
                 'label' => 'settings.field.language.label',
             ])

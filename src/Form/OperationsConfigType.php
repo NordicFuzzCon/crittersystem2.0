@@ -39,6 +39,10 @@ final class OperationsConfigType extends AbstractType
                 'label' => 'manage.operations_config.field.messages_enabled.label',
                 'required' => false,
             ])
+            ->add('checkinRequired', CheckboxType::class, [
+                'label' => 'manage.operations_config.field.checkin_required.label',
+                'required' => false,
+            ])
             ->add('infoDeskWelcome', TextareaType::class, [
                 'label' => 'manage.operations_config.field.infodesk_welcome.label',
                 'required' => true,

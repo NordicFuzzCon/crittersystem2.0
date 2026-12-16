@@ -22,7 +22,8 @@
     actions: headerActions
   }) }}
 
-  {% set arrived = user.state and user.state.arrived %}
+  {% set checkInRequired = checkInRequired %}
+  {% set arrived = (not checkInRequired) or user.state and user.state.arrived %}
   {% set canViewGoodies = is_granted('goodie:view') %}
   {% set canGiveGoodies = is_granted('goodie:distribute') %}
   {% set canViewShifts = is_granted('shift:view') %}
@@ -31,7 +32,7 @@
     {% if canViewProfile %}
       {# The same facts /users/{uuid} opens with, so the desk does not have to leave this page for them.
          Check-in is deliberately absent: it belongs beside the button that changes it, in the next card. #}
-      <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+      <div class="col-12 col-md-6 col-lg-5 col-xl-4">
         {{ d.card_start(null, {class: 'position-relative', bodyClass: ''}) }}
           {% if header.priorityBadge %}
             <span class="badge fs-3 bg-purple-lt position-absolute top-0 end-0 m-3">{{ header.priorityBadge.name }}</span>
@@ -49,25 +50,45 @@
                   {label: 'common.label.status'|trans, value: header.status},
                   {label: 'profile.field.planned_arrival'|trans, value: header.plannedArrival ? header.plannedArrival|app_date : '-'},
                   {label: 'profile.field.next_shift'|trans, value: header.nextShiftAt ? header.nextShiftAt|app_datetime : '-'},
-                  {label: 'profile.field.total_shifts'|trans, value: header.totalShifts}
+                  {label: 'profile.field.total_shifts'|trans, value: header.totalShifts},
+                  {label: 'backstage.locate.registration_number'|trans, value: user.personalData and user.personalData.badgeNumber ? user.personalData.badgeNumber : '-'}
                 ]) }}
               </div>
             </div>
           </div>
+
+          <div class="card-body pt-2 fb-20 flex-no-grow">
+            <div class="d-flex flex-wrap gap-2">
+              {% if canDirectMessage %}
+                <a class="btn btn-sm btn-primary" href="{{ path('app_messages_with', {id: user.uuid}) }}">
+                  {{ i.icon('message', {class: 'icon-1 me-1'}) }}{{ 'backstage.locate.action.message'|trans }}
+                </a>
+              {% endif %}
+              <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">{{ 'backstage.locate.contact_options'|trans }}</button>
+                <div class="dropdown-menu dropdown-menu-end">
+                  {% for m in contactMethods %}
+                    {% if m.type == 'message' %}
+                      {% if canDirectMessage %}
+                        <a class="dropdown-item" href="{{ path('app_messages_with', {id: user.uuid}) }}">{{ i.icon('message', {class: 'icon-1 me-1'}) }}{{ m.label }}</a>
+                      {% endif %}
+                    {% elseif m.href %}
+                      <a class="dropdown-item" href="{{ m.href }}">{{ i.icon('mail', {class: 'icon-1 me-1'}) }}{{ m.label }}</a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+          
         {{ d.card_end({bodyClass: ''}) }}
       </div>
     {% endif %}
 
+    {% if checkInRequired %}
     <div class="col-12 col-sm-5 col-lg-4 col-xl-3">
       {# The border answers the desk's first question from across the counter. #}
-      {{ d.card_start(null, {class: 'border-2 ' ~ (arrived ? 'border-success' : 'border-danger'), bodyClass: ''}) }}
-        <div class="card-body pb-2">
-          <div class="d-flex justify-content-between align-items-baseline">
-            <div class="text-muted">{{ 'backstage.locate.registration_number'|trans }}</div>
-            <div class="fs-3">{{ user.personalData and user.personalData.badgeNumber ? user.personalData.badgeNumber : '-' }}</div>
-          </div>
-        </div>
-
+      {{ d.card_start(null, {class: 'position-relative d-flex flex-column ' ~ (checkInRequired ? (arrived ? 'border-2 border-success' : 'border-2 border-danger') : ''), bodyClass: ''}) }}
         <div class="card-body py-2">
           <div class="text-muted small">{{ 'backstage.locate.checked_in'|trans }}</div>
           <div class="mb-2">
@@ -87,7 +108,7 @@
           {% endif %}
         </div>
 
-        <div class="card-body pt-2">
+        <div class="card-body pt-2 fb-20 flex-no-grow">
           <div class="d-flex flex-wrap gap-2">
             {% if canDirectMessage %}
               <a class="btn btn-sm btn-primary" href="{{ path('app_messages_with', {id: user.uuid}) }}">
@@ -112,9 +133,10 @@
         </div>
       {{ d.card_end({bodyClass: ''}) }}
     </div>
+    {% endif %}
 
     <div class="col">
-      {{ d.card_start() }}
+      {{ d.card_start(null, {class: 'position-relative', bodyClass: 'card-body d-flex flex-column'}) }}
         <div class="d-flex justify-content-between align-items-center mb-3">
           <div>
             <span class="fw-semibold">{{ 'backstage.locate.credited_hours'|trans }}</span>
@@ -134,7 +156,7 @@
           <div class="col border-end"><div class="fs-3 fw-bold text-body">{{ cache.worklogHours|round(2) }}</div>{{ 'backstage.hours.worklog'|trans }}</div>
           <div class="col"><div class="fs-3 fw-bold text-body">{{ cache.completedShiftsCount }}</div>{{ 'ui.nav.shifts'|trans }}</div>
         </div>
-        <div class="text-muted small mt-3">{{ 'backstage.locate.last_calculated'|trans }} {{ cache.lastCalculatedAt|app_datetime }}</div>
+        <div class="text-muted small mt-auto">{{ 'backstage.locate.last_calculated'|trans }} {{ cache.lastCalculatedAt|app_datetime }}</div>
       {{ d.card_end() }}
     </div>
   </div>

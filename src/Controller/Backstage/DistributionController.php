@@ -19,6 +19,7 @@ use App\Service\GoodieEligibilityService;
 use App\Service\HoursCacheService;
 use App\Service\ProfileAccessService;
 use App\Service\ProfilePresenter;
+use App\Service\Shift\CheckInPolicy;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -52,6 +53,7 @@ final class DistributionController extends AbstractController
         private readonly ShiftEntryRepository $shiftEntries,
         private readonly ProfilePresenter $profile,
         private readonly ProfileAccessService $profileAccess,
+        private readonly CheckInPolicy $checkIn,
     ) {
     }
 
@@ -116,6 +118,7 @@ final class DistributionController extends AbstractController
             'shifts' => $this->shiftEntries->findByUserOrdered($user),
             'contactMethods' => $this->contacts->methodsFor($user),
             'canDirectMessage' => $this->conversations->enabled() && $this->conversations->canInitiateDirect($this->currentUser()),
+            'checkInRequired' => $this->checkIn->isCheckInEnabled(),
         ]);
     }
 
