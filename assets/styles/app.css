@@ -251,7 +251,7 @@ body {
 }
 .reward-timeline .rw-name { font-weight: 500; flex: 1 1 auto; min-width: 0; }
 /* The name absorbs the squeeze; a shrinking badge spills its nowrap text past its own background. */
-.reward-timeline .rw-hours,
+.reward-timeline .rw-hours { flex: 0 0 3.25rem; }
 .reward-timeline .rw-status { flex: 0 0 auto; }
 .reward-timeline .rw-note { display: block; font-size: .75rem; font-weight: 400; color: var(--rw-muted); }
 .reward-timeline li.is-collected .rw-dot { background: var(--rw-collected); }
@@ -293,6 +293,14 @@ body {
     background: var(--tblr-bg-surface);
 }
 
+/** Forces the navbar brand image to not take up more space than its container during load time */
 img.navbar-brand-image {
   max-width: 32px;
+}
+
+/** Adds needed spacing between link elements */
+span[data-role=links] {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
 }

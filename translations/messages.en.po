@@ -15,7 +15,7 @@ msgid "shift.dossier.action.details"
 msgstr "Details"
 
 msgid "shift.dossier.action.edit"
-msgstr "Edit shift"
+msgstr "Edit task"
 
 msgid "shift.dossier.action.message"
 msgstr "Message"
@@ -42,7 +42,7 @@ msgid "shift.dossier.checkin"
 msgstr "Check-in"
 
 msgid "shift.dossier.checkin_required"
-msgstr "Check-in required before this shift"
+msgstr "Check-in required before this task"
 
 msgid "shift.dossier.created_by"
 msgstr "Created by"
@@ -57,10 +57,10 @@ msgid "shift.dossier.managers_empty"
 msgstr "Nobody is assigned to manage this department."
 
 msgid "shift.dossier.managers_intro"
-msgstr "The people responsible for this department's shifts."
+msgstr "The people responsible for this department's tasks."
 
 msgid "shift.dossier.no_description.body"
-msgstr "Nobody wrote down what this shift involves. Ask %department% what the volunteer is expected to do."
+msgstr "Nobody wrote down what this task involves. Ask %department% what the volunteer is expected to do."
 
 msgid "shift.dossier.no_description.title"
 msgstr "No description was given."
@@ -69,19 +69,19 @@ msgid "shift.dossier.notes"
 msgstr "Notes"
 
 msgid "shift.dossier.origin"
-msgstr "Who made this shift"
+msgstr "Who made this task"
 
 msgid "shift.dossier.override"
 msgstr "Assigned with an override: %reason%"
 
 msgid "shift.dossier.roster"
-msgstr "Who is on this shift"
+msgstr "Who is on this task"
 
 msgid "shift.dossier.roster_empty"
-msgstr "Nobody is on this shift yet."
+msgstr "Nobody is on this task yet."
 
 msgid "shift.dossier.title"
-msgstr "Shift details"
+msgstr "Task details"
 
 msgid "shift.dossier.updated_by"
 msgstr "Last changed by"
@@ -135,16 +135,16 @@ msgid "ui.nav.news"
 msgstr "News"
 
 msgid "ui.nav.my_shifts"
-msgstr "My Shifts"
+msgstr "My Tasks"
 
 msgid "ui.nav.shifts"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "ui.nav.shift_manager"
-msgstr "Shift Manager"
+msgstr "Task Manager"
 
 msgid "ui.nav.volunteer_types"
-msgstr "Critter Types"
+msgstr "Roles"
 
 msgid "ui.nav.locations"
 msgstr "Locations"
@@ -531,10 +531,10 @@ msgid "admin.sso.roles.field.global_admin.label"
 msgstr "Global admin role ID"
 
 msgid "admin.sso.roles.field.shift_manager.help"
-msgstr "As above, for shift managers. A user holding both roles becomes a department director."
+msgstr "As above, for task managers. A user holding both roles becomes a department director."
 
 msgid "admin.sso.roles.field.shift_manager.label"
-msgstr "Shift manager role ID"
+msgstr "Task manager role ID"
 
 msgid "admin.sso.roles.field.sub_admin.help"
 msgstr "A user holding this role becomes a sub admin. A user holding both this and the global admin role becomes a global admin."
@@ -567,7 +567,7 @@ msgid "admin.sso.roles.positions.item.department_staff"
 msgstr "<strong>Department staff</strong> - holds a department role only."
 
 msgid "admin.sso.roles.positions.item.shift_manager"
-msgstr "<strong>Shift manager</strong> - holds the shift manager role and a department role."
+msgstr "<strong>Task manager</strong> - holds the task manager role and a department role."
 
 msgid "admin.sso.roles.positions.note"
 msgstr "Holding both roles makes the user a department director. Positions are re-evaluated on every sign-in, so removing a role at the identity provider demotes the user on their next login."
@@ -651,7 +651,7 @@ msgid "api_key.endpoint.feeds"
 msgstr "news feeds"
 
 msgid "api_key.endpoint.ical"
-msgstr "your shifts as iCalendar"
+msgstr "your tasks as iCalendar"
 
 msgid "api_key.endpoint.index"
 msgstr "endpoint index"
@@ -705,7 +705,7 @@ msgid "assignment.flash.no_override"
 msgstr "You are not allowed to override warnings."
 
 msgid "assignment.flash.not_member"
-msgstr "Not a confirmed member of a volunteer type this shift needs: %names%."
+msgstr "Not a confirmed member of a volunteer type this task needs: %names%."
 
 msgid "assignment.flash.removed"
 msgstr "Assignment removed."
@@ -789,7 +789,7 @@ msgid "assignment.table.availability"
 msgstr "Availability"
 
 msgid "assignment.table.shift"
-msgstr "Shift"
+msgstr "Task"
 
 msgid "availability.action.erase"
 msgstr "Erase"
@@ -804,7 +804,7 @@ msgid "availability.flash.saved"
 msgstr "Your availability was saved."
 
 msgid "availability.hint"
-msgstr "Drag across the grid to paint. Occupied blocks are confirmed shifts."
+msgstr "Drag across the grid to paint. Occupied blocks are confirmed tasks."
 
 msgid "availability.page.subtitle"
 msgstr "Paint when you would like to work. One schedule, shared with every department you help."
@@ -990,7 +990,7 @@ msgid "backstage.hours.night"
 msgstr "Night (×2)"
 
 msgid "backstage.hours.worklog"
-msgstr "Worklog"
+msgstr "Manual work"
 
 msgid "backstage.label.qty"
 msgstr "Qty"
@@ -1071,7 +1071,7 @@ msgid "backstage.locate.empty.no_history"
 msgstr "No goodies distributed yet."
 
 msgid "backstage.locate.empty.no_shifts"
-msgstr "No shifts assigned."
+msgstr "No tasks assigned."
 
 msgid "backstage.locate.empty.nothing_blocked"
 msgstr "Nothing is held back by a certification."
@@ -1146,7 +1146,7 @@ msgid "backstage.locate.distribution.title"
 msgstr "Goodies distribution"
 
 msgid "backstage.locate.shifts.title"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "backstage.locate.state.revoked"
 msgstr "Revoked"
@@ -1236,7 +1236,7 @@ msgid "backstage.table.required"
 msgstr "Required"
 
 msgid "backstage.table.shift"
-msgstr "Shift"
+msgstr "Task"
 
 msgid "backstage.table.volunteer"
 msgstr "Volunteer"
@@ -1278,13 +1278,13 @@ msgid "call.flash.cancelled"
 msgstr "Call cancelled."
 
 msgid "call.flash.cannot_trigger"
-msgstr "A call cannot be triggered for this shift yet."
+msgstr "A call cannot be triggered for this task yet."
 
 msgid "call.flash.sent"
 msgstr "Call for help sent."
 
 msgid "call.page.subtitle"
-msgstr "Shifts calling for help you can jump on right now."
+msgstr "Open cases calling for help you can jump on right now."
 
 msgid "call.slots_remaining"
 msgstr "%count% slot(s) left"
@@ -1461,7 +1461,7 @@ msgid "department.flash.delegated_decided"
 msgstr "Delegated request %decision%d."
 
 msgid "department.flash.delegated_requested"
-msgstr "Delegated shift-manager promotion requested."
+msgstr "Delegated task-manager promotion requested."
 
 msgid "department.flash.now_position"
 msgstr "%name% is now %position%."
@@ -1491,7 +1491,7 @@ msgid "department.index.organizational"
 msgstr "Organizational"
 
 msgid "department.index.page.subtitle"
-msgstr "Teams that organise shifts and volunteers."
+msgstr "Teams that organise tasks and volunteers."
 
 msgid "department.index.page.title"
 msgstr "Departments"
@@ -1515,7 +1515,7 @@ msgid "department.show.card.add_member"
 msgstr "Add a member"
 
 msgid "department.show.card.pending"
-msgstr "Pending delegated shift-manager approvals"
+msgstr "Pending delegated task-manager approvals"
 
 msgid "department.show.card.staffing"
 msgstr "Staffing"
@@ -1551,7 +1551,7 @@ msgid "department.show.recommended_max"
 msgstr "Recommended max event hours: %hours%h"
 
 msgid "department.show.section.managers"
-msgstr "Department & Shift Managers"
+msgstr "Department & Task Managers"
 
 msgid "department.show.section.non_staff"
 msgstr "Non-staff members"
@@ -1560,13 +1560,13 @@ msgid "department.show.section.staff"
 msgstr "Staff members"
 
 msgid "department.show.shifts_owned"
-msgstr "Shifts owned:"
+msgstr "Tasks owned:"
 
 msgid "department.show.sso_title"
 msgstr "Provisioned through SSO"
 
 msgid "department_grid.action.back"
-msgstr "← Shift Manager"
+msgstr "← Task Manager"
 
 msgid "department_grid.action.manage_staffing"
 msgstr "Manage staffing"
@@ -1605,25 +1605,25 @@ msgid "department_grid.col.open_pos"
 msgstr "Open pos."
 
 msgid "department_grid.col.shift"
-msgstr "Shift"
+msgstr "Task"
 
 msgid "department_grid.empty.message"
-msgstr "Create shifts in the planner first."
+msgstr "Create tasks in the planner first."
 
 msgid "department_grid.empty.title"
-msgstr "No shifts in range"
+msgstr "No tasks in range"
 
 msgid "department_grid.label.task"
 msgstr "Task"
 
 msgid "department_grid.page.header"
-msgstr "Department shift grid"
+msgstr "Department task grid"
 
 msgid "department_grid.page.subtitle"
 msgstr "Fill status, assignments and open positions at a glance."
 
 msgid "department_grid.page.title"
-msgstr "Shift grid - %name%"
+msgstr "Task grid - %name%"
 
 msgid "department_grid.panel.applications"
 msgstr "Applications (%count%)"
@@ -1638,7 +1638,7 @@ msgid "department_grid.panel.not_required"
 msgstr "not required"
 
 msgid "department_grid.panel.placeholder"
-msgstr "Select a shift to see details and actions."
+msgstr "Select a task to see details and actions."
 
 msgid "department_grid.panel.positions"
 msgstr "Positions"
@@ -2022,7 +2022,7 @@ msgid "location.index.empty.title"
 msgstr "No locations"
 
 msgid "location.index.page.subtitle"
-msgstr "Where shifts take place."
+msgstr "Where tasks take place."
 
 msgid "location.index.page.title"
 msgstr "Locations"
@@ -2118,7 +2118,7 @@ msgid "manage.applications.empty.title"
 msgstr "All caught up"
 
 msgid "manage.applications.page.subtitle"
-msgstr "Pending requests to join restricted Critter types."
+msgstr "Pending requests to join restricted Roles."
 
 msgid "manage.applications.page.title"
 msgstr "Membership Applications"
@@ -2757,16 +2757,16 @@ msgid "manage.department.field.locations.help"
 msgstr "Areas this department operates in"
 
 msgid "manage.department.field.organizational.help"
-msgstr "Can only be changed while the department has no shifts."
+msgstr "Can only be changed while the department has no tasks."
 
 msgid "manage.department.field.organizational.label"
-msgstr "Organizational (cannot own shifts)"
+msgstr "Organizational (cannot own tasks)"
 
 msgid "manage.department.field.slug.help"
 msgstr "Leave blank to generate from the name."
 
 msgid "manage.department.field.volunteer_types.help"
-msgstr "Role categories this department claims. They are listed first in its shift pickers; every other category stays available too."
+msgstr "Role categories this department claims. They are listed first in its task pickers; every other category stays available too."
 
 msgid "manage.department.flash.created"
 msgstr "Department \"%name%\" created."
@@ -2799,7 +2799,7 @@ msgid "manage.department.import.title"
 msgstr "Import departments (JSON)"
 
 msgid "manage.department.page.subtitle"
-msgstr "Teams that organise shifts and volunteers."
+msgstr "Teams that organise tasks and volunteers."
 
 msgid "manage.department.page.title"
 msgstr "Departments"
@@ -3090,7 +3090,7 @@ msgid "manage.index.card.consent_texts.title"
 msgstr "Consent Texts"
 
 msgid "manage.index.card.departments.desc"
-msgstr "Teams that organise shifts and volunteers."
+msgstr "Teams that organise tasks and volunteers."
 
 msgid "manage.index.card.departments.title"
 msgstr "Departments"
@@ -3114,7 +3114,7 @@ msgid "manage.index.card.groups.title"
 msgstr "Groups & Permissions"
 
 msgid "manage.index.card.locations.desc"
-msgstr "Physical areas where shifts take place."
+msgstr "Physical areas where tasks take place."
 
 msgid "manage.index.card.locations.title"
 msgstr "Locations"
@@ -3150,16 +3150,16 @@ msgid "manage.index.card.questions.title"
 msgstr "Questions"
 
 msgid "manage.index.card.shift_tasks.desc"
-msgstr "Categories and templates for shifts."
+msgstr "Categories and templates for tasks."
 
 msgid "manage.index.card.shift_tasks.title"
-msgstr "Shift Tasks"
+msgstr "Task Types"
 
 msgid "manage.index.card.shifts.desc"
 msgstr "Scheduled work and staffing needs."
 
 msgid "manage.index.card.shifts.title"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "manage.index.card.sso_mappings.desc"
 msgstr "Map SSO groups to departments, groups, types and badges."
@@ -3195,13 +3195,13 @@ msgid "manage.index.card.volunteer_types.desc"
 msgstr "Role categories volunteers can join."
 
 msgid "manage.index.card.volunteer_types.title"
-msgstr "Critter Types"
+msgstr "Roles"
 
 msgid "manage.index.card.worklogs.desc"
 msgstr "Manual hour entries for volunteers."
 
 msgid "manage.index.card.worklogs.title"
-msgstr "Worklogs"
+msgstr "Manual works"
 
 msgid "manage.index.empty.message"
 msgstr "You do not have permission to manage any resources."
@@ -3252,7 +3252,7 @@ msgid "manage.label.volunteer"
 msgstr "Volunteer"
 
 msgid "manage.label.volunteer_types"
-msgstr "Critter types"
+msgstr "Roles"
 
 msgid "manage.login_lockout.action.release"
 msgstr "Lift"
@@ -3318,7 +3318,7 @@ msgid "manage.location.confirm.delete"
 msgstr "Delete location \"%name%\"?"
 
 msgid "manage.location.empty.message"
-msgstr "Create the first location to start assigning shifts."
+msgstr "Create the first location to start assigning tasks."
 
 msgid "manage.location.empty.title"
 msgstr "No locations yet"
@@ -3384,7 +3384,7 @@ msgid "manage.location.import.title"
 msgstr "Import locations (JSON)"
 
 msgid "manage.location.page.subtitle"
-msgstr "Physical areas where shifts take place."
+msgstr "Physical areas where tasks take place."
 
 msgid "manage.location.page.title"
 msgstr "Locations"
@@ -3474,7 +3474,7 @@ msgid "manage.operations_config.field.ban_screen_message.label"
 msgstr "Ban screen message"
 
 msgid "manage.operations_config.field.call_manager_lead.label"
-msgstr "Manager call start window before shift (seconds)"
+msgstr "Manager call start window before task (seconds)"
 
 msgid "manage.operations_config.field.call_response_timeout.label"
 msgstr "Global call response timeout (seconds)"
@@ -3486,7 +3486,7 @@ msgid "manage.operations_config.field.checkin_message_de.label"
 msgstr "Check-in message (German)"
 
 msgid "manage.operations_config.field.checkin_message_en.help"
-msgstr "Shown on the shift list to anyone who has not been checked in yet. Say where they have to go."
+msgstr "Shown on the task list to anyone who has not been checked in yet. Say where they have to go."
 
 msgid "manage.operations_config.field.checkin_message_en.label"
 msgstr "Check-in message (English)"
@@ -3519,7 +3519,7 @@ msgid "manage.operations_config.field.night_start.label"
 msgstr "Night bonus start hour (0-23)"
 
 msgid "manage.operations_config.field.no_show_threshold.help"
-msgstr "Account is locked after this many no-show shifts."
+msgstr "Account is locked after this many no-show tasks."
 
 msgid "manage.operations_config.field.no_show_threshold.label"
 msgstr "No-show ban threshold (shifts)"
@@ -3540,7 +3540,7 @@ msgid "manage.operations_config.field.session_idle.label"
 msgstr "Sign-out after inactivity (minutes)"
 
 msgid "manage.operations_config.field.shift_reminder_lead.label"
-msgstr "Default shift reminder lead time (seconds)"
+msgstr "Default task reminder lead time (seconds)"
 
 msgid "manage.operations_config.flash.saved"
 msgstr "Operational configuration saved."
@@ -3684,25 +3684,25 @@ msgid "manage.registration_api.field.url.label"
 msgstr "Registration API endpoint"
 
 msgid "manage.shift.action.back"
-msgstr "← Back to shifts"
+msgstr "← Back to tasks"
 
 msgid "manage.shift.action.new"
-msgstr "+ New shift"
+msgstr "+ New task"
 
 msgid "manage.shift.action.staffing"
 msgstr "Staffing"
 
 msgid "manage.shift.confirm.delete"
-msgstr "Delete shift \"%name%\"?"
+msgstr "Delete task \"%name%\"?"
 
 msgid "manage.shift.empty.message"
-msgstr "Create the first shift for volunteers to sign up."
+msgstr "Create the first task for volunteers to sign up."
 
 msgid "manage.shift.empty.title"
-msgstr "No shifts yet"
+msgstr "No tasks yet"
 
 msgid "manage.shift.field.audience.help"
-msgstr "Staff-only shifts are never shown to volunteers."
+msgstr "Staff-only tasks are never shown to volunteers."
 
 msgid "manage.shift.field.audience.label"
 msgstr "Audience"
@@ -3717,7 +3717,7 @@ msgid "manage.shift.field.require_checkin.label"
 msgstr "Require check-in (Setup/Teardown)"
 
 msgid "manage.shift.field.shift_task.label"
-msgstr "Shift Task"
+msgstr "Task Type"
 
 msgid "manage.shift.field.starts_at.label"
 msgstr "Starts at"
@@ -3729,19 +3729,19 @@ msgid "manage.shift.field.url.label"
 msgstr "URL"
 
 msgid "manage.shift.flash.created"
-msgstr "Shift \"%name%\" created."
+msgstr "Task \"%name%\" created."
 
 msgid "manage.shift.flash.deleted"
-msgstr "Shift deleted."
+msgstr "Task deleted."
 
 msgid "manage.shift.flash.updated"
-msgstr "Shift \"%name%\" updated."
+msgstr "Task \"%name%\" updated."
 
 msgid "manage.shift.form.heading_edit"
-msgstr "Edit shift"
+msgstr "Edit task"
 
 msgid "manage.shift.form.heading_new"
-msgstr "New shift"
+msgstr "New task"
 
 msgid "manage.shift.label.no_location"
 msgstr "No location"
@@ -3753,7 +3753,7 @@ msgid "manage.shift.page.subtitle"
 msgstr "Scheduled work that volunteers sign up for."
 
 msgid "manage.shift.page.title"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "manage.shift.placeholder.none"
 msgstr "- None -"
@@ -3786,13 +3786,13 @@ msgid "manage.shift.staffing.col.needed"
 msgstr "Needed"
 
 msgid "manage.shift.staffing.confirm_noshow"
-msgstr "Mark %name% as a no-show for this shift? Reaching the no-show limit locks their account."
+msgstr "Mark %name% as a no-show for this task? Reaching the no-show limit locks their account."
 
 msgid "manage.shift.staffing.confirm_clear_noshow"
-msgstr "Clear the no-show recorded for %name% on this shift?"
+msgstr "Clear the no-show recorded for %name% on this task?"
 
 msgid "manage.shift.staffing.confirm_unassign"
-msgstr "Remove %name% from this shift?"
+msgstr "Remove %name% from this task?"
 
 msgid "manage.shift.staffing.count"
 msgstr "Count"
@@ -3801,7 +3801,7 @@ msgid "manage.shift.staffing.coverage"
 msgstr "Coverage"
 
 msgid "manage.shift.staffing.flash.already_on_shift"
-msgstr "%name% is already on this shift."
+msgstr "%name% is already on this task."
 
 msgid "manage.shift.staffing.flash.assigned"
 msgstr "Assigned %name% as %role%."
@@ -3825,13 +3825,13 @@ msgid "manage.shift.staffing.flash.noshow_cleared"
 msgstr "No-show cleared."
 
 msgid "manage.shift.staffing.flash.removed"
-msgstr "Removed %name% from the shift."
+msgstr "Removed %name% from the task."
 
 msgid "manage.shift.staffing.flash.requirement_removed"
 msgstr "Staffing requirement removed."
 
 msgid "manage.shift.staffing.flash.type_already_listed"
-msgstr "\"%name%\" is already listed for this shift."
+msgstr "\"%name%\" is already listed for this task."
 
 msgid "manage.shift.staffing.heading"
 msgstr "Staffing - %name%"
@@ -3843,10 +3843,10 @@ msgid "manage.shift.staffing.no_matches"
 msgstr "No volunteers match \"%query%\"."
 
 msgid "manage.shift.staffing.no_requirements"
-msgstr "No staffing requirements apply to this shift yet."
+msgstr "No staffing requirements apply to this task yet."
 
 msgid "manage.shift.staffing.no_shift_level"
-msgstr "No shift-level requirements (location/shift-task needs may still apply above)."
+msgstr "No task-level requirements (location/shift-task needs may still apply above)."
 
 msgid "manage.shift.staffing.no_signups"
 msgstr "No one has signed up yet."
@@ -3864,7 +3864,7 @@ msgid "manage.shift.staffing.search_placeholder"
 msgstr "Search volunteers by username…"
 
 msgid "manage.shift.staffing.shift_level"
-msgstr "Shift-level requirements"
+msgstr "Task-level requirements"
 
 msgid "manage.shift.staffing.signups"
 msgstr "Sign-ups (%count%)"
@@ -3882,19 +3882,19 @@ msgid "manage.shift.table.type_location"
 msgstr "Type / Location"
 
 msgid "manage.shift_task.action.back"
-msgstr "← Back to critter types"
+msgstr "← Back to roles"
 
 msgid "manage.shift_task.action.new"
-msgstr "+ New shift type"
+msgstr "+ New task type"
 
 msgid "manage.shift_task.confirm.delete"
-msgstr "Delete shift type \"%name%\"?"
+msgstr "Delete task type \"%name%\"?"
 
 msgid "manage.shift_task.empty.message"
-msgstr "Create the first shift type to categorise shifts."
+msgstr "Create the first task type to categorise tasks."
 
 msgid "manage.shift_task.empty.title"
-msgstr "No critter types yet"
+msgstr "No roles yet"
 
 msgid "manage.shift_task.field.department.help"
 msgstr "Optional owning department"
@@ -3903,7 +3903,7 @@ msgid "manage.shift_task.field.department.help_admin"
 msgstr "Leave empty to make the task available to every department."
 
 msgid "manage.shift_task.field.department.help_scoped"
-msgstr "The task is available when planning shifts for this department."
+msgstr "The task is available when planning tasks for this department."
 
 msgid "manage.shift_task.field.department.placeholder_admin"
 msgstr "- None (available to every department) -"
@@ -3912,25 +3912,25 @@ msgid "manage.shift_task.field.department.placeholder_scoped"
 msgstr "- Choose a department -"
 
 msgid "manage.shift_task.flash.created"
-msgstr "Shift task \"%name%\" created."
+msgstr "Task task \"%name%\" created."
 
 msgid "manage.shift_task.flash.deleted"
-msgstr "Shift task deleted."
+msgstr "Task task deleted."
 
 msgid "manage.shift_task.flash.updated"
-msgstr "Shift task \"%name%\" updated."
+msgstr "Task task \"%name%\" updated."
 
 msgid "manage.shift_task.form.heading_edit"
-msgstr "Edit shift task"
+msgstr "Edit task type"
 
 msgid "manage.shift_task.form.heading_new"
-msgstr "New shift task"
+msgstr "New task type"
 
 msgid "manage.shift_task.page.subtitle"
-msgstr "Categories and templates for shifts."
+msgstr "Categories and templates for tasks."
 
 msgid "manage.shift_task.page.title"
-msgstr "Shift Tasks"
+msgstr "Task Types"
 
 msgid "manage.shift_task.table.visibility"
 msgstr "Visibility"
@@ -3999,7 +3999,7 @@ msgid "manage.sso_mapping.multiselect_hint"
 msgstr "Ctrl/Cmd-click to select multiple."
 
 msgid "manage.sso_mapping.page.subtitle"
-msgstr "Map SSO groups to departments, permission groups, Critter types and badges."
+msgstr "Map SSO groups to departments, permission groups, Roles and badges."
 
 msgid "manage.sso_mapping.page.title"
 msgstr "SSO group mappings"
@@ -4161,7 +4161,7 @@ msgid "manage.volunteer_type.action.add_contact"
 msgstr "Add contact"
 
 msgid "manage.volunteer_type.action.back"
-msgstr "← Back to Critter types"
+msgstr "← Back to Roles"
 
 msgid "manage.volunteer_type.action.new"
 msgstr "+ New volunteer type"
@@ -4203,13 +4203,13 @@ msgid "manage.volunteer_type.empty.message"
 msgstr "Create the first volunteer type so people can join it."
 
 msgid "manage.volunteer_type.empty.title"
-msgstr "No Critter types yet"
+msgstr "No Roles yet"
 
 msgid "manage.volunteer_type.field.global.label"
 msgstr "Global type"
 
 msgid "manage.volunteer_type.field.global.help"
-msgstr "Offered to every department and cannot be claimed or restricted by one. Set on the base types, which every department needs to staff its shifts."
+msgstr "Offered to every department and cannot be claimed or restricted by one. Set on the base types, which every department needs to staff its tasks."
 
 msgid "manage.volunteer_type.badge.global"
 msgstr "Global"
@@ -4218,7 +4218,7 @@ msgid "manage.volunteer_type.field.department_only.label"
 msgstr "Department only (requires Staff only)"
 
 msgid "manage.volunteer_type.field.hide_on_shift_view.label"
-msgstr "Hide in shift details"
+msgstr "Hide in task details"
 
 msgid "manage.volunteer_type.field.hide_register.label"
 msgstr "Hide from registration page"
@@ -4227,10 +4227,10 @@ msgid "manage.volunteer_type.field.phone.label"
 msgstr "Phone"
 
 msgid "manage.volunteer_type.field.restricted.label"
-msgstr "Requires Introduction (cannot apply to shifts until confirmed)"
+msgstr "Requires Introduction (cannot apply to tasks until confirmed)"
 
 msgid "manage.volunteer_type.field.shift_self_signup.label"
-msgstr "Self sign-up for shifts (no approval needed)"
+msgstr "Self sign-up for tasks (no approval needed)"
 
 msgid "manage.volunteer_type.field.show_on_dashboard.label"
 msgstr "Show on public dashboard"
@@ -4272,7 +4272,7 @@ msgid "manage.volunteer_type.members.add_placeholder"
 msgstr "Search by username…"
 
 msgid "manage.volunteer_type.members.back"
-msgstr "← Critter types"
+msgstr "← Roles"
 
 msgid "manage.volunteer_type.members.card.add"
 msgstr "Add members"
@@ -4323,7 +4323,7 @@ msgid "manage.volunteer_type.page.subtitle"
 msgstr "Role categories volunteers can join."
 
 msgid "manage.volunteer_type.page.title"
-msgstr "Critter Types"
+msgstr "Roles"
 
 msgid "manage.volunteer_type.table.contact"
 msgstr "Contact"
@@ -4332,19 +4332,19 @@ msgid "manage.volunteer_type.table.flags"
 msgstr "Flags"
 
 msgid "manage.worklog.action.back"
-msgstr "← Back to worklogs"
+msgstr "← Back to manual works"
 
 msgid "manage.worklog.action.new"
-msgstr "+ New worklog"
+msgstr "+ New manual work"
 
 msgid "manage.worklog.confirm.delete"
-msgstr "Delete this worklog?"
+msgstr "Delete this manual work?"
 
 msgid "manage.worklog.empty.message"
-msgstr "Record hours for work not tracked through shifts."
+msgstr "Record hours for work not tracked through tasks."
 
 msgid "manage.worklog.empty.title"
-msgstr "No worklogs yet"
+msgstr "No manual works yet"
 
 msgid "manage.worklog.field.comment.label"
 msgstr "Comment"
@@ -4356,19 +4356,19 @@ msgid "manage.worklog.field.worked_at.label"
 msgstr "Worked at"
 
 msgid "manage.worklog.flash.deleted"
-msgstr "Worklog deleted."
+msgstr "Manual work deleted."
 
 msgid "manage.worklog.flash.logged"
 msgstr "Logged %hours% h for %name%."
 
 msgid "manage.worklog.form.heading_new"
-msgstr "New worklog"
+msgstr "New manual work"
 
 msgid "manage.worklog.page.subtitle"
-msgstr "Manual hour entries for work outside formal shifts."
+msgstr "Manual hour entries for work outside formal tasks."
 
 msgid "manage.worklog.page.title"
-msgstr "Worklogs"
+msgstr "Manual works"
 
 msgid "manage.worklog.table.by"
 msgstr "By"
@@ -4386,7 +4386,7 @@ msgid "membership.action_leave"
 msgstr "Leave"
 
 msgid "membership.back"
-msgstr "← Critter Types"
+msgstr "← Roles"
 
 msgid "membership.badge_member"
 msgstr "Member"
@@ -4401,10 +4401,10 @@ msgid "membership.confirm_leave"
 msgstr "Leave this volunteer type?"
 
 msgid "membership.empty.message"
-msgstr "There are no Critter types to join yet."
+msgstr "There are no Roles to join yet."
 
 msgid "membership.empty.title"
-msgstr "No Critter types"
+msgstr "No Roles"
 
 msgid "membership.flash.join_requested"
 msgstr "Request to join \"%name%\" submitted - awaiting confirmation."
@@ -4428,10 +4428,10 @@ msgid "membership.index.table_view"
 msgstr "Table view"
 
 msgid "membership.page.title"
-msgstr "Critter Types"
+msgstr "Roles"
 
 msgid "membership.show.awaiting_confirm"
-msgstr "Your membership is awaiting confirmation. You cannot apply to associated shifts until it is confirmed."
+msgstr "Your membership is awaiting confirmation. You cannot apply to associated tasks until it is confirmed."
 
 msgid "membership.show.contacts"
 msgstr "Contacts"
@@ -4620,7 +4620,7 @@ msgid "notifications.bell.empty"
 msgstr "No notifications."
 
 msgid "notifications.empty.message"
-msgstr "Notifications about shifts, messages and calls will appear here."
+msgstr "Notifications about tasks, messages and calls will appear here."
 
 msgid "notifications.empty.title"
 msgstr "No notifications yet"
@@ -4659,7 +4659,7 @@ msgid "notifications.preferences.reminder_lead.default"
 msgstr "Use system default"
 
 msgid "notifications.preferences.reminder_lead.label"
-msgstr "Shift reminder lead time"
+msgstr "Task reminder lead time"
 
 msgid "notifications.preferences.subtitle"
 msgstr "Choose how you are notified for each category."
@@ -4716,7 +4716,7 @@ msgid "onboarding.flash.password_mismatch"
 msgstr "Passwords must match and be at least 8 characters."
 
 msgid "onboarding.notifications.contact_required_note"
-msgstr "You must share at least one option, so departments and shift managers can contact you"
+msgstr "You must share at least one option, so departments and task managers can contact you"
 
 msgid "onboarding.notifications.critical_note"
 msgstr "Critical notifications (password reset, security, support) are always sent. We will never share your email or send spam"
@@ -4728,7 +4728,7 @@ msgid "onboarding.notifications.email_heading"
 msgstr "Email notifications"
 
 msgid "onboarding.notifications.email_shifts"
-msgstr "Shift notifications"
+msgstr "Task notifications"
 
 msgid "onboarding.notifications.heading"
 msgstr "Notifications & visibility"
@@ -4749,7 +4749,7 @@ msgid "onboarding.notifications.title"
 msgstr "Notifications"
 
 msgid "onboarding.notifications.visibility_heading"
-msgstr "Visible to managers & shift managers"
+msgstr "Visible to managers & task managers"
 
 msgid "onboarding.optional"
 msgstr "(optional)"
@@ -4800,7 +4800,7 @@ msgid "onboarding.theme.title"
 msgstr "Theme"
 
 msgid "onboarding.telegram.body"
-msgstr "You can link your Telegram account to receive shift notifications via the bot. You can also do this later from your profile."
+msgstr "You can link your Telegram account to receive task notifications via the bot. You can also do this later from your profile."
 
 msgid "onboarding.telegram.linked_as"
 msgstr "Connected as"
@@ -4836,16 +4836,16 @@ msgid "operational_status.title"
 msgstr "Operational status"
 
 msgid "planner.action.add_shift"
-msgstr "+ Add Shift"
+msgstr "+ Add Task"
 
 msgid "planner.action.auto_assign"
 msgstr "Auto-assign…"
 
 msgid "planner.action.delete_shift"
-msgstr "Delete shift"
+msgstr "Delete task"
 
 msgid "planner.action.discard_drafts"
-msgstr "Remove draft shifts"
+msgstr "Remove draft tasks"
 
 msgid "planner.action.manage_staffing"
 msgstr "Manage staffing (%count%)"
@@ -4857,10 +4857,10 @@ msgid "planner.action.planner"
 msgstr "← Planner"
 
 msgid "planner.action.publish"
-msgstr "Publish Shifts"
+msgstr "Publish Tasks"
 
 msgid "planner.action.shift_manager"
-msgstr "← Shift Manager"
+msgstr "← Task Manager"
 
 msgid "planner.audience.all_staff"
 msgstr "All staff"
@@ -4893,28 +4893,28 @@ msgid "planner.choose.title"
 msgstr "Which department are you planning?"
 
 msgid "planner.confirm.delete_selected"
-msgstr "Delete every selected shift? Published shifts and their assignments go with them. This cannot be undone."
+msgstr "Delete every selected task? Published tasks and their assignments go with them. This cannot be undone."
 
 msgid "planner.confirm.delete_shift"
-msgstr "Delete this shift?"
+msgstr "Delete this task?"
 
 msgid "planner.confirm.discard_drafts"
-msgstr "Remove all %count% draft shifts of this department? Published shifts are kept. This cannot be undone."
+msgstr "Remove all %count% draft tasks of this department? Published tasks are kept. This cannot be undone."
 
 msgid "planner.confirm.published_save"
-msgstr "This shift is published and has %count% assignment(s). Save changes?"
+msgstr "This task is published and has %count% assignment(s). Save changes?"
 
 msgid "planner.empty.no_departments.action"
 msgstr "Manage departments"
 
 msgid "planner.empty.no_departments.message"
-msgstr "Create a non-organizational department before planning shifts."
+msgstr "Create a non-organizational department before planning tasks."
 
 msgid "planner.empty.no_departments.title"
 msgstr "No planning departments"
 
 msgid "planner.empty.no_volunteer_types"
-msgstr "No Critter types configured."
+msgstr "No Roles configured."
 
 msgid "planner.field.audience"
 msgstr "Audience"
@@ -4935,7 +4935,7 @@ msgid "planner.field.ends_at"
 msgstr "Ends at"
 
 msgid "planner.field.needed_multi"
-msgstr "Required Critter types"
+msgstr "Required Roles"
 
 msgid "planner.field.needed_single"
 msgstr "Required volunteer type & quantity"
@@ -4950,7 +4950,7 @@ msgid "planner.field.require_checkin"
 msgstr "Require check-in (Setup/Teardown)"
 
 msgid "planner.field.shift_task"
-msgstr "Shift Task"
+msgstr "Task Type"
 
 msgid "planner.field.starts"
 msgstr "Starts"
@@ -5004,13 +5004,13 @@ msgid "planner.matrix.cell.open"
 msgstr "open"
 
 msgid "planner.matrix.copy.from"
-msgstr "From shift"
+msgstr "From task"
 
 msgid "planner.matrix.copy.need_two"
-msgstr "Need at least two shifts to copy structure."
+msgstr "Need at least two tasks to copy structure."
 
 msgid "planner.matrix.copy.to"
-msgstr "To shifts"
+msgstr "To tasks"
 
 msgid "planner.matrix.editor.title"
 msgstr "Position"
@@ -5022,7 +5022,7 @@ msgid "planner.matrix.empty.title"
 msgstr "No positions configured"
 
 msgid "planner.matrix.empty_row"
-msgstr "No shifts in range. Create shifts in the timeline view first."
+msgstr "No tasks in range. Create tasks in the timeline view first."
 
 msgid "planner.matrix.field.capacity"
 msgstr "Capacity"
@@ -5055,7 +5055,7 @@ msgid "planner.matrix.picker.placeholder"
 msgstr "Search volunteers by name…"
 
 msgid "planner.matrix.subtitle"
-msgstr "Shifts as rows against configurable position columns. Click a cell to staff it."
+msgstr "Tasks as rows against configurable position columns. Click a cell to staff it."
 
 msgid "planner.matrix.title"
 msgstr "Advanced Matrix Planner"
@@ -5064,13 +5064,13 @@ msgid "planner.matrix.title_department"
 msgstr "Matrix Planner - %name%"
 
 msgid "planner.modal_add.needed"
-msgstr "Required Critter types & quantities"
+msgstr "Required Roles & quantities"
 
 msgid "planner.modal_add.submit"
 msgstr "Create draft"
 
 msgid "planner.modal_add.title"
-msgstr "Add shift - %name%"
+msgstr "Add task - %name%"
 
 msgid "planner.modal_add.title_placeholder"
 msgstr "Defaults to the task name"
@@ -5079,52 +5079,52 @@ msgid "planner.option.none"
 msgstr "- None -"
 
 msgid "planner.page.subtitle"
-msgstr "Paint, move and resize draft shifts. Changes autosave as drafts until you publish."
+msgstr "Paint, move and resize draft tasks. Changes autosave as drafts until you publish."
 
 msgid "planner.page.title"
-msgstr "Shift Planner"
+msgstr "Task Planner"
 
 msgid "planner.page.title_department"
-msgstr "Shift Planner - %name%"
+msgstr "Task Planner - %name%"
 
 msgid "planner.panel.batch.apply"
 msgstr "Apply to selection"
 
 msgid "planner.panel.batch.delete"
-msgstr "Delete selected shifts"
+msgstr "Delete selected tasks"
 
 msgid "planner.panel.batch.edit"
 msgstr "Batch edit"
 
 msgid "planner.panel.batch.help"
-msgstr "Applied to every selected shift. Quantity 0 removes the requirement."
+msgstr "Applied to every selected task. Quantity 0 removes the requirement."
 
 msgid "planner.panel.batch.shifts"
 msgstr "shifts"
 
 msgid "planner.panel.batch.task_help"
-msgstr "Replaces the shift task on every selected shift, including those that already have one."
+msgstr "Replaces the task type on every selected task, including those that already have one."
 
 msgid "planner.panel.batch.task_unchanged"
 msgstr "Leave unchanged"
 
 msgid "planner.panel.overview.help"
-msgstr "Drag on the grid to paint a shift, or click a shift to edit it. Hold Shift/Ctrl (or tap several) to select multiple shifts for batch changes."
+msgstr "Drag on the grid to paint a task, or click a task to edit it. Hold Task/Ctrl (or tap several) to select multiple tasks for batch changes."
 
 msgid "planner.panel.overview.title"
 msgstr "Planning overview"
 
 msgid "planner.panel.shifts_shown"
-msgstr "Shifts shown"
+msgstr "Tasks shown"
 
 msgid "planner.panel.single.title"
-msgstr "Edit shift"
+msgstr "Edit task"
 
 msgid "planner.pdf.no_positions"
 msgstr "No positions configured for this department."
 
 msgid "planner.pdf.no_shifts"
-msgstr "No shifts in range."
+msgstr "No tasks in range."
 
 msgid "planner.pdf.subtitle"
 msgstr "Advanced Matrix Planner export. Generated for posting."
@@ -5133,19 +5133,19 @@ msgid "planner.pdf.title"
 msgstr "Staffing matrix - %name%"
 
 msgid "planner.table.shift"
-msgstr "Shift"
+msgstr "Task"
 
 msgid "planner.task_picker.blank"
-msgstr "Give the new shift task a name."
+msgstr "Give the new task type a name."
 
 msgid "planner.task_picker.failed"
-msgstr "The shift task could not be created."
+msgstr "The task type could not be created."
 
 msgid "planner.task_picker.none_yet"
-msgstr "This department has no shift tasks yet. Create one with + before adding shifts."
+msgstr "This department has no task types yet. Create one with + before adding tasks."
 
 msgid "planner.task_picker.placeholder"
-msgstr "Select a shift task"
+msgstr "Select a task type"
 
 msgid "planner.toolbar.aria"
 msgstr "Planner actions"
@@ -5157,10 +5157,10 @@ msgid "planner.toolbar.draft_other"
 msgstr "drafts"
 
 msgid "planner.toolbar.new_task_aria"
-msgstr "Create a shift task for this department"
+msgstr "Create a task type for this department"
 
 msgid "planner.toolbar.new_task_help"
-msgstr "Available when planning shifts for this department."
+msgstr "Available when planning tasks for this department."
 
 msgid "planner.toolbar.new_task_placeholder"
 msgstr "e.g. Briefing"
@@ -5169,10 +5169,10 @@ msgid "planner.toolbar.new_task_submit"
 msgstr "Create task"
 
 msgid "planner.toolbar.new_task_title"
-msgstr "New shift task for %name%"
+msgstr "New task type for %name%"
 
 msgid "planner.wizard.action.generate"
-msgstr "Generate draft shifts"
+msgstr "Generate draft tasks"
 
 msgid "planner.wizard.field.custom_dates"
 msgstr "Custom dates (comma-separated, YYYY-MM-DD)"
@@ -5187,25 +5187,25 @@ msgid "planner.wizard.field.days"
 msgstr "Days"
 
 msgid "planner.wizard.field.needed"
-msgstr "Required Critter types & quantities (per slot)"
+msgstr "Required Roles & quantities (per slot)"
 
 msgid "planner.wizard.field.slot_minutes"
 msgstr "Slot duration (min)"
 
 msgid "planner.wizard.subtitle"
-msgstr "Generate repeated draft shifts across several days."
+msgstr "Generate repeated draft tasks across several days."
 
 msgid "planner.wizard.title"
-msgstr "Shift Wizard"
+msgstr "Task Wizard"
 
 msgid "planner.wizard.title_department"
-msgstr "Shift Wizard - %name%"
+msgstr "Task Wizard - %name%"
 
 msgid "profile.header.view_backstage"
 msgstr "View in Backstage"
 
 msgid "profile.action.add_worklog"
-msgstr "Add worklog"
+msgstr "Add manual work"
 
 msgid "profile.ban.threshold_label"
 msgstr "No-shows counting toward the ban threshold:"
@@ -5223,13 +5223,13 @@ msgid "profile.card.no_goodies"
 msgstr "No Goodies available"
 
 msgid "profile.card.volunteer_types"
-msgstr "Critter Types"
+msgstr "Roles"
 
 msgid "profile.card.work_history"
-msgstr "Work history"
+msgstr "Task history"
 
 msgid "profile.confirm.delete_worklog"
-msgstr "Delete this worklog entry?"
+msgstr "Delete this manual work entry?"
 
 msgid "profile.empty.ban_history"
 msgstr "No ban history."
@@ -5247,16 +5247,16 @@ msgid "profile.empty.none_yet"
 msgstr "None yet."
 
 msgid "profile.empty.work.message"
-msgstr "Shifts and worklog entries will appear here."
+msgstr "Tasks and manual work entries will appear here."
 
 msgid "profile.empty.work.title"
-msgstr "No work yet"
+msgstr "No tasks done yet"
 
 msgid "profile.field.checked_in"
 msgstr "Checked in"
 
 msgid "profile.field.next_shift"
-msgstr "Next shift"
+msgstr "Next task"
 
 msgid "profile.field.planned_arrival"
 msgstr "Planned arrival"
@@ -5265,7 +5265,7 @@ msgid "profile.field.registration_number"
 msgstr "Registration number"
 
 msgid "profile.field.total_shifts"
-msgstr "Total shifts"
+msgstr "Total tasks"
 
 msgid "profile.goodies.claimable_now"
 msgstr "Claimable now"
@@ -5340,7 +5340,7 @@ msgid "profile.privacy.visibility.title"
 msgstr "Contact visibility"
 
 msgid "profile.privacy.visibility.help"
-msgstr "Choose which of your details your department and shift managers may see. You can change this at any time."
+msgstr "Choose which of your details your department and task managers may see. You can change this at any time."
 
 msgid "profile.privacy.visibility.last_channel_note"
 msgstr "You must keep at least one contact channel shared so managers can reach you."
@@ -5379,13 +5379,13 @@ msgid "profile.value.not_yet"
 msgstr "Not yet"
 
 msgid "profile.work_history.no_permission"
-msgstr "You do not have permission to view this user's shift history."
+msgstr "You do not have permission to view this user's task history."
 
 msgid "profile.worklog.by"
-msgstr "Worklog · by %name%"
+msgstr "Manual work · by %name%"
 
 msgid "profile.worklog.label"
-msgstr "Worklog"
+msgstr "Manual work"
 
 msgid "profile.worklog.locked"
 msgstr "Locked - contact %name%"
@@ -5400,7 +5400,7 @@ msgid "profile.worklog_modal.hours"
 msgstr "Hours"
 
 msgid "profile.worklog_modal.title"
-msgstr "Add worklog hours"
+msgstr "Add manual work hours"
 
 msgid "profile.worklog_modal.worked_at"
 msgstr "Worked at"
@@ -5442,7 +5442,7 @@ msgid "request_link.auto_on_note"
 msgstr "using a link adds the user to this department."
 
 msgid "request_link.back_to_manager"
-msgstr "← Shift Manager"
+msgstr "← Task Manager"
 
 msgid "request_link.badge_auto_off"
 msgstr "Auto-membership off"
@@ -5469,7 +5469,7 @@ msgid "request_link.deadline_label"
 msgstr "Deadline / expiry (optional)"
 
 msgid "request_link.empty_message"
-msgstr "Create an availability request or shift invitation above."
+msgstr "Create an availability request or task invitation above."
 
 msgid "request_link.empty_title"
 msgstr "No links yet"
@@ -5523,7 +5523,7 @@ msgid "request_link.type_availability"
 msgstr "Availability request"
 
 msgid "request_link.type_invitation"
-msgstr "Shift application invitation"
+msgstr "Task application invitation"
 
 msgid "schedule.action.back_to_grid"
 msgstr "← Department grid"
@@ -5532,7 +5532,7 @@ msgid "schedule.action.download_pdf"
 msgstr "Download PDF"
 
 msgid "schedule.empty.message"
-msgstr "Assign staff to shifts to populate the schedule."
+msgstr "Assign staff to tasks to populate the schedule."
 
 msgid "schedule.empty.title"
 msgstr "No confirmed assignments"
@@ -5688,10 +5688,10 @@ msgid "settings.theme.tip_suffix"
 msgstr "to any URL to preview a theme without saving."
 
 msgid "shift.action.all_shifts"
-msgstr "← All shifts"
+msgstr "← All tasks"
 
 msgid "shift.action.browse_shifts"
-msgstr "Browse shifts"
+msgstr "Browse tasks"
 
 msgid "shift.action.cancel_signup"
 msgstr "Cancel sign-up"
@@ -5709,7 +5709,7 @@ msgid "shift.action.manage"
 msgstr "Manage"
 
 msgid "shift.action.my_shifts"
-msgstr "My shifts"
+msgstr "My tasks"
 
 msgid "shift.action.signup"
 msgstr "Sign up"
@@ -5721,13 +5721,13 @@ msgid "shift.browse.task_label"
 msgstr "Task:"
 
 msgid "shift.empty.filtered"
-msgstr "No shifts match your filters for %date%."
+msgstr "No tasks match your filters for %date%."
 
 msgid "shift.empty.no_upcoming"
-msgstr "No upcoming shifts."
+msgstr "No upcoming tasks."
 
 msgid "shift.empty.title"
-msgstr "No shifts"
+msgstr "No tasks"
 
 msgid "shift.filter.all"
 msgstr "All"
@@ -5742,7 +5742,7 @@ msgid "shift.filter.mine"
 msgstr "Only my roles"
 
 msgid "shift.filter.type_label"
-msgstr "Shift type"
+msgstr "Task type"
 
 msgid "shift.flash.choose_type"
 msgstr "Choose a volunteer type you can sign up as."
@@ -5754,31 +5754,31 @@ msgid "shift.flash.signup_cancelled"
 msgstr "Sign-up cancelled."
 
 msgid "shift.my.empty.message"
-msgstr "Sign up for a shift to see it here."
+msgstr "Sign up for a task to see it here."
 
 msgid "shift.my.empty.title"
-msgstr "No shifts yet"
+msgstr "No tasks yet"
 
 msgid "shift.my.page.subtitle"
 msgstr "Your sign-ups and credited hours."
 
 msgid "shift.my.page.title"
-msgstr "My Shifts"
+msgstr "My Tasks"
 
 msgid "shift.my.total_hours"
 msgstr "Total credited hours"
 
 msgid "shift.page.subtitle"
-msgstr "Browse and sign up for shifts."
+msgstr "Browse and sign up for tasks."
 
 msgid "shift.page.title"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "shift.show.comment_label"
 msgstr "Comment (optional)"
 
 msgid "shift.show.ended"
-msgstr "This shift has already ended."
+msgstr "This task has already ended."
 
 msgid "shift.show.filled"
 msgstr "Filled"
@@ -5787,7 +5787,7 @@ msgid "shift.show.link"
 msgstr "Link"
 
 msgid "shift.show.no_roles"
-msgstr "No roles are requested for this shift yet."
+msgstr "No roles are requested for this task yet."
 
 msgid "shift.show.open_count"
 msgstr "%count% open"
@@ -5808,13 +5808,13 @@ msgid "shift.show.your_signup"
 msgstr "Your sign-up"
 
 msgid "shift.staff_apply.banner.action"
-msgstr "Open staff shifts"
+msgstr "Open staff tasks"
 
 msgid "shift.staff_apply.banner.body"
-msgstr "Staff shifts are taken on their own screen, where you can see every department at once."
+msgstr "Staff tasks are taken on their own screen, where you can see every department at once."
 
 msgid "shift.staff_apply.banner.title"
-msgstr "Looking for staff shifts?"
+msgstr "Looking for staff tasks?"
 
 msgid "shift.status.available"
 msgstr "Needs Help"
@@ -5823,7 +5823,7 @@ msgid "shift.status.ineligible"
 msgstr "Not available"
 
 msgid "shift.status.overlap"
-msgstr "Blocked - Shift Overlaps"
+msgstr "Blocked - Task Overlaps"
 
 msgid "shift.status.past"
 msgstr "Past"
@@ -5838,19 +5838,19 @@ msgid "shift.table.hours"
 msgstr "Hours"
 
 msgid "shift.table.shift"
-msgstr "Shift"
+msgstr "Task"
 
 msgid "shift_manager.action.apply.text"
-msgstr "Browse and apply to the staff shifts you are eligible for."
+msgstr "Browse and apply to the staff tasks you are eligible for."
 
 msgid "shift_manager.action.back_to_manager"
-msgstr "← Shift Manager"
+msgstr "← Task Manager"
 
 msgid "shift_manager.action.create.text"
-msgstr "Paint new shifts on the grid or run the Shift Wizard."
+msgstr "Paint new tasks on the grid or run the Task Wizard."
 
 msgid "shift_manager.action.create.title"
-msgstr "Create shifts"
+msgstr "Create tasks"
 
 msgid "shift_manager.action.duty.text"
 msgstr "Go on duty in a department and track the hours you work on the floor."
@@ -5865,31 +5865,31 @@ msgid "shift_manager.action.grid.title"
 msgstr "Department grid"
 
 msgid "shift_manager.action.links.text"
-msgstr "Send availability requests and shift invitation links."
+msgstr "Send availability requests and task invitation links."
 
 msgid "shift_manager.action.links.title"
 msgstr "Availability & invitations"
 
 msgid "shift_manager.action.manage.text"
-msgstr "Open the planner to edit, assign and publish shifts."
+msgstr "Open the planner to edit, assign and publish tasks."
 
 msgid "shift_manager.action.manage.title"
-msgstr "Manage shifts"
+msgstr "Manage tasks"
 
 msgid "shift_manager.action.overview.text"
-msgstr "Your applications, assignments and worklog."
+msgstr "Your applications, assignments and manual work."
 
 msgid "shift_manager.action.overview.title"
-msgstr "My shifts & duties"
+msgstr "My tasks & duties"
 
 msgid "shift_manager.apply.confirm_cancel"
 msgstr "Cancel this application?"
 
 msgid "shift_manager.apply.empty.message"
-msgstr "There are no published staff shifts you can apply to right now."
+msgstr "There are no published staff tasks you can apply to right now."
 
 msgid "shift_manager.apply.empty.title"
-msgstr "No staff shifts available"
+msgstr "No staff tasks available"
 
 msgid "shift_manager.apply.occupied"
 msgstr "Occupied"
@@ -5901,10 +5901,10 @@ msgid "shift_manager.apply.planned_hours"
 msgstr "You have <strong>%hours%</strong> planned hours (recommended max %max%)."
 
 msgid "shift_manager.apply.subtitle"
-msgstr "Staff shifts you are eligible to see and apply for."
+msgstr "Staff tasks you are eligible to see and apply for."
 
 msgid "shift_manager.apply.title"
-msgstr "Apply to staff shifts"
+msgstr "Apply to staff tasks"
 
 msgid "common.action.close"
 msgstr "Close"
@@ -5925,7 +5925,7 @@ msgid "shift_manager.apply.filter.day"
 msgstr "Day"
 
 msgid "shift_manager.apply.filter.no_days"
-msgstr "No days with shifts"
+msgstr "No days with tasks"
 
 msgid "shift_manager.apply.filter.mine_only"
 msgstr "My departments only"
@@ -5934,7 +5934,7 @@ msgid "shift_manager.apply.filter.departments"
 msgstr "Departments"
 
 msgid "shift_manager.apply.filter.no_departments"
-msgstr "No departments with shifts that day"
+msgstr "No departments with tasks that day"
 
 msgid "shift_manager.apply.filter.all_departments"
 msgstr "All departments"
@@ -5961,7 +5961,7 @@ msgid "shift_manager.apply.detail.not_declared"
 msgstr "Not declared"
 
 msgid "shift_manager.apply.detail.roles"
-msgstr "Roles on this shift"
+msgstr "Roles on this task"
 
 msgid "shift_manager.apply.detail.join_type"
 msgstr "Join %name%"
@@ -5976,22 +5976,22 @@ msgid "shift_manager.apply.detail.cancel_application"
 msgstr "Cancel my application"
 
 msgid "shift_manager.apply.confirm_cancel_group"
-msgstr "This cancels your application for all %count% shifts in the group. Continue?"
+msgstr "This cancels your application for all %count% tasks in the group. Continue?"
 
 msgid "shift_manager.reason.past"
-msgstr "This shift has already ended."
+msgstr "This task has already ended."
 
 msgid "shift_manager.reason.check_in"
-msgstr "You have to be checked in at the event before you can apply to this shift."
+msgstr "You have to be checked in at the event before you can apply to this task."
 
 msgid "shift_manager.reason.overlap"
-msgstr "You are already booked for a shift that overlaps this one."
+msgstr "You are already booked for a task that overlaps this one."
 
 msgid "shift_manager.reason.no_roles"
-msgstr "No roles are requested for this shift yet, so there is nothing to apply for."
+msgstr "No roles are requested for this task yet, so there is nothing to apply for."
 
 msgid "shift_manager.reason.group_hidden"
-msgstr "This shift is taken together with others, and at least one of them is not visible to you."
+msgstr "This task is taken together with others, and at least one of them is not visible to you."
 
 msgid "shift_manager.flash.application_cancelled"
 msgstr "Application cancelled."
@@ -6003,22 +6003,22 @@ msgid "shift_manager.flash.choose_role"
 msgstr "Choose a role you are eligible to apply as."
 
 msgid "shift_manager.flash.over_hours"
-msgstr "This shift would take you past the recommended %count% planned hours. Tick \"I understand\" to apply anyway."
+msgstr "This task would take you past the recommended %count% planned hours. Tick \"I understand\" to apply anyway."
 
 msgid "shift_manager.page.subtitle"
-msgstr "One central place for shifts."
+msgstr "One central place for tasks."
 
 msgid "shift_manager.page.title"
-msgstr "Shift Manager"
+msgstr "Task Manager"
 
 msgid "shift_manager.wizard.flash.created"
-msgstr "%count% draft shift(s) created. Review and publish them in the planner."
+msgstr "%count% draft task(s) created. Review and publish them in the planner."
 
 msgid "shift_manager.wizard.flash.invalid_token"
 msgstr "Invalid form token."
 
 msgid "shift_manager.wizard.flash.task_required"
-msgstr "Pick a shift task; the wizard cannot generate shifts without one."
+msgstr "Pick a task type; the wizard cannot generate tasks without one."
 
 msgid "staff.action.back_overview"
 msgstr "← Staff overview"
@@ -6048,7 +6048,7 @@ msgid "staff.label.on_duty"
 msgstr "On duty"
 
 msgid "staff.label.shift_hours"
-msgstr "Shift hours"
+msgstr "Task hours"
 
 msgid "staff.live.empty.message"
 msgstr "No staff are currently on duty."
@@ -6153,7 +6153,7 @@ msgid "staff.overview.in"
 msgstr "in"
 
 msgid "staff.overview.next_shift"
-msgstr "Next shift"
+msgstr "Next task"
 
 msgid "staff.overview.no_goodies"
 msgstr "No goodies received yet."
@@ -6174,7 +6174,7 @@ msgid "staff.overview.since"
 msgstr "Since"
 
 msgid "staff.overview.view_my_shifts"
-msgstr "View my shifts →"
+msgstr "View my tasks →"
 
 msgid "staff.stats.col.ended"
 msgstr "Ended"
@@ -6183,7 +6183,7 @@ msgid "staff.stats.col.hours"
 msgstr "Hours"
 
 msgid "staff.stats.col.shift"
-msgstr "Shift"
+msgstr "Task"
 
 msgid "staff.stats.col.started"
 msgstr "Started"
@@ -6195,7 +6195,7 @@ msgid "staff.stats.no_duty"
 msgstr "No duty sessions yet."
 
 msgid "staff.stats.no_shifts"
-msgstr "No shift sign-ups."
+msgstr "No task sign-ups."
 
 msgid "staff.stats.page.title"
 msgstr "Statistics"
@@ -6204,10 +6204,10 @@ msgid "staff.stats.page.title_other"
 msgstr "Statistics - %name%"
 
 msgid "staff.stats.shift_history"
-msgstr "Shift history"
+msgstr "Task history"
 
 msgid "staff.stats.stat.shift_signups"
-msgstr "Shift sign-ups"
+msgstr "Task sign-ups"
 
 msgid "staff.stats.subtitle_other"
 msgstr "Viewing another volunteer (admin)."
@@ -6234,7 +6234,7 @@ msgid "staff.team.col.duty_h"
 msgstr "Duty h"
 
 msgid "staff.team.col.shift_h"
-msgstr "Shift h"
+msgstr "Task h"
 
 msgid "staff.team.off"
 msgstr "off"
@@ -6462,22 +6462,22 @@ msgid "worklog.action.back_to_profile"
 msgstr "← Profile"
 
 msgid "worklog.flash.add_failed"
-msgstr "Could not add the worklog entry."
+msgstr "Could not add the manual work entry."
 
 msgid "worklog.flash.added"
-msgstr "Worklog entry added."
+msgstr "Manual work entry added."
 
 msgid "worklog.flash.deleted"
-msgstr "Worklog entry deleted."
+msgstr "Manual work entry deleted."
 
 msgid "worklog.flash.updated"
-msgstr "Worklog entry updated."
+msgstr "Manual work entry updated."
 
 msgid "worklog.page.edit_heading"
-msgstr "Edit worklog entry"
+msgstr "Edit manual work entry"
 
 msgid "worklog.page.edit_title"
-msgstr "Edit worklog"
+msgstr "Edit manual work"
 
 msgid "ui.feedback.button"
 msgstr "Feedback"
@@ -6721,7 +6721,7 @@ msgid "planner.mode.paint"
 msgstr "Paint"
 
 msgid "planner.mode.paint_title"
-msgstr "Drag anywhere to create a shift, including on top of an existing one."
+msgstr "Drag anywhere to create a task, including on top of an existing one."
 
 msgid "planner.grid.scroll_earlier"
 msgstr "Scroll to earlier days"
@@ -6730,35 +6730,35 @@ msgid "planner.grid.scroll_later"
 msgstr "Scroll to later days"
 
 # ==========================================================================
-# shift.group.* - shifts that can only be taken together
+# task.group.* - tasks that can only be taken together
 # ==========================================================================
 
 msgid "shift.group.heading"
-msgstr "Part of shift group: %name%"
+msgstr "Part of task group: %name%"
 
 msgid "shift.group.badge"
-msgstr "%name% (%count% shifts together)"
+msgstr "%name% (%count% tasks together)"
 
 msgid "shift.group.show_intro"
-msgstr "This shift is one of %count% that go together. Applying to any of them signs you up for all of them, and cancelling cancels all of them."
+msgstr "This task is one of %count% that go together. Applying to any of them signs you up for all of them, and cancelling cancels all of them."
 
 msgid "shift.group.apply_title"
-msgstr "These shifts go together"
+msgstr "These tasks go together"
 
 msgid "shift.group.apply_intro"
-msgstr "Applying signs you up for all %count% of these shifts:"
+msgstr "Applying signs you up for all %count% of these tasks:"
 
 msgid "shift.group.apply_confirm"
-msgstr "Apply to all %count% shifts"
+msgstr "Apply to all %count% tasks"
 
 msgid "shift.group.cancel_title"
-msgstr "Cancel all of these shifts?"
+msgstr "Cancel all of these tasks?"
 
 msgid "shift.group.cancel_intro"
-msgstr "These %count% shifts go together, so cancelling takes you off all of them:"
+msgstr "These %count% tasks go together, so cancelling takes you off all of them:"
 
 msgid "shift.group.this_shift"
-msgstr "This shift"
+msgstr "This task"
 
 msgid "shift.group.role"
 msgstr "Role: %role%"
@@ -6782,89 +6782,89 @@ msgid "shift.group.acknowledge_hours"
 msgstr "I understand this takes me past the recommended maximum hours."
 
 msgid "shift.group.not_available"
-msgstr "This shift is not open for sign-up at the moment."
+msgstr "This task is not open for sign-up at the moment."
 
 msgid "shift.flash.signed_up_group"
-msgstr "Signed up for all %count% shifts in this group."
+msgstr "Signed up for all %count% tasks in this group."
 
 msgid "shift_manager.flash.applied_group"
-msgstr "Applied for \"%name%\" and the %count% shifts it goes with."
+msgstr "Applied for \"%name%\" and the %count% tasks it goes with."
 
 # ==========================================================================
-# manage.shift_group.* - managing shift groups
+# manage.shift_group.* - managing task groups
 # ==========================================================================
 
 msgid "manage.shift_group.page.title"
-msgstr "Shift Groups"
+msgstr "Task Groups"
 
 msgid "manage.shift_group.page.subtitle"
-msgstr "Shifts a volunteer can only take together, such as a rehearsal and the performance it prepares."
+msgstr "Tasks a volunteer can only take together, such as a rehearsal and the performance it prepares."
 
 msgid "manage.shift_group.action.new"
-msgstr "New shift group"
+msgstr "New task group"
 
 msgid "manage.shift_group.action.back"
-msgstr "Back to shift groups"
+msgstr "Back to task groups"
 
 msgid "manage.shift_group.action.add_member"
-msgstr "Add shift"
+msgstr "Add task"
 
 msgid "manage.shift_group.form.heading_new"
-msgstr "New shift group"
+msgstr "New task group"
 
 msgid "manage.shift_group.form.heading_edit"
-msgstr "Edit shift group"
+msgstr "Edit task group"
 
 msgid "manage.shift_group.field.description.help"
-msgstr "Shown to volunteers when they apply. Explain why these shifts belong together."
+msgstr "Shown to volunteers when they apply. Explain why these tasks belong together."
 
 msgid "manage.shift_group.field.department.help"
-msgstr "A group and all of its shifts belong to one department. It cannot be changed once the group has shifts."
+msgstr "A group and all of its tasks belong to one department. It cannot be changed once the group has tasks."
 
 msgid "manage.shift_group.table.shifts"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "manage.shift_group.table.no_shifts"
-msgstr "No shifts yet"
+msgstr "No tasks yet"
 
 msgid "manage.shift_group.empty.title"
-msgstr "No shift groups yet"
+msgstr "No task groups yet"
 
 msgid "manage.shift_group.empty.message"
-msgstr "Create a group to tie shifts together, so a volunteer taking one takes all of them."
+msgstr "Create a group to tie tasks together, so a volunteer taking one takes all of them."
 
 msgid "manage.shift_group.members.heading"
-msgstr "Shifts in this group"
+msgstr "Tasks in this group"
 
 msgid "manage.shift_group.members.intro"
-msgstr "A volunteer applying to any of these is signed up for all of them. Volunteers already signed up to some of them are not added to a shift you add here; assign them from that shift's staffing screen."
+msgstr "A volunteer applying to any of these is signed up for all of them. Volunteers already signed up to some of them are not added to a task you add here; assign them from that task's staffing screen."
 
 msgid "manage.shift_group.members.empty"
-msgstr "No shifts in this group yet."
+msgstr "No tasks in this group yet."
 
 msgid "manage.shift_group.members.add_heading"
-msgstr "Add a shift"
+msgstr "Add a task"
 
 msgid "manage.shift_group.members.add_label"
-msgstr "Shift"
+msgstr "Task"
 
 msgid "manage.shift_group.members.no_candidates"
-msgstr "Every shift in this department is already in a group."
+msgstr "Every task in this department is already in a group."
 
 msgid "manage.shift_group.confirm.delete"
-msgstr "Delete the shift group \"%name%\"? Its shifts and their sign-ups are kept; only the link between them goes."
+msgstr "Delete the task group \"%name%\"? Its tasks and their sign-ups are kept; only the link between them goes."
 
 msgid "manage.shift_group.confirm.remove_member"
 msgstr "Remove \"%name%\" from this group? Volunteers keep their sign-ups on it."
 
 msgid "manage.shift_group.flash.created"
-msgstr "Shift group \"%name%\" created. Add its shifts below."
+msgstr "Task group \"%name%\" created. Add its tasks below."
 
 msgid "manage.shift_group.flash.updated"
-msgstr "Shift group \"%name%\" updated."
+msgstr "Task group \"%name%\" updated."
 
 msgid "manage.shift_group.flash.deleted"
-msgstr "Shift group deleted. Its shifts were kept and are no longer linked."
+msgstr "Task group deleted. Its tasks were kept and are no longer linked."
 
 msgid "manage.shift_group.flash.member_added"
 msgstr "\"%name%\" added to this group."
@@ -6873,84 +6873,84 @@ msgid "manage.shift_group.flash.member_removed"
 msgstr "\"%name%\" removed from this group."
 
 msgid "manage.shift_group.flash.unknown_shift"
-msgstr "That shift could not be found."
+msgstr "That task could not be found."
 
 msgid "manage.shift_group.flash.other_department"
-msgstr "A shift group can only hold shifts from its own department."
+msgstr "A task group can only hold tasks from its own department."
 
 msgid "manage.shift_group.flash.already_grouped"
-msgstr "That shift is already in the group \"%name%\". Remove it from there first."
+msgstr "That task is already in the group \"%name%\". Remove it from there first."
 
 msgid "manage.shift_group.flash.department_locked"
-msgstr "The department cannot be changed while the group has shifts. Remove them first."
+msgstr "The department cannot be changed while the group has tasks. Remove them first."
 
 msgid "manage.shift_group.flash.partial_members"
-msgstr "%count% volunteer(s) are signed up for the other shifts but not this one. Assign them from its staffing screen."
+msgstr "%count% volunteer(s) are signed up for the other tasks but not this one. Assign them from its staffing screen."
 
 msgid "manage.shift_group.warning.too_few"
-msgstr "This group has fewer than two shifts, so it links nothing yet."
+msgstr "This group has fewer than two tasks, so it links nothing yet."
 
 msgid "manage.shift_group.warning.mixed_state"
-msgstr "The shifts in this group are not all published. Volunteers cannot apply until every one of them is."
+msgstr "The tasks in this group are not all published. Volunteers cannot apply until every one of them is."
 
 msgid "manage.shift_group.warning.mixed_audience"
-msgstr "The shifts in this group are offered to different audiences. Volunteers who cannot see one of them cannot apply to any of them."
+msgstr "The tasks in this group are offered to different audiences. Volunteers who cannot see one of them cannot apply to any of them."
 
 msgid "manage.shift_group.warning.overlap"
 msgstr "\"%a%\" and \"%b%\" overlap in time."
 
 msgid "manage.shift_group.warning.partial"
-msgstr "%count% volunteer(s) are on some of these shifts but not all of them."
+msgstr "%count% volunteer(s) are on some of these tasks but not all of them."
 
 msgid "manage.shift.field.shift_group.label"
-msgstr "Shift group"
+msgstr "Task group"
 
 msgid "manage.shift.field.shift_group.help"
-msgstr "Shifts in a group can only be taken together. The group must belong to the same department as this shift."
+msgstr "Tasks in a group can only be taken together. The group must belong to the same department as this task."
 
 msgid "manage.shift.error.group_other_department"
-msgstr "That shift group belongs to %name%. A group and its shifts must share one department."
+msgstr "That task group belongs to %name%. A group and its tasks must share one department."
 
 msgid "manage.shift.staffing.group.heading"
-msgstr "Part of shift group: %name%"
+msgstr "Part of task group: %name%"
 
 msgid "manage.shift.staffing.group.intro"
-msgstr "Assigning somebody here puts them on all %count% of these shifts, and removing them takes them off all of them."
+msgstr "Assigning somebody here puts them on all %count% of these tasks, and removing them takes them off all of them."
 
 msgid "manage.shift.staffing.group.partial"
-msgstr "On %held% of %total% group shifts"
+msgstr "On %held% of %total% group tasks"
 
 msgid "manage.shift.staffing.group.this_shift_only"
-msgstr "Remove from this shift only"
+msgstr "Remove from this task only"
 
 msgid "manage.shift.staffing.group.assign_split"
-msgstr "Assign to this shift only, not the other %count% in the group"
+msgstr "Assign to this task only, not the other %count% in the group"
 
 msgid "manage.shift.staffing.group.confirm_unassign"
-msgstr "Remove %name% from all %count% shifts in this group?"
+msgstr "Remove %name% from all %count% tasks in this group?"
 
 msgid "manage.shift.staffing.group.confirm_split_unassign"
-msgstr "Remove %name% from this shift only? They stay on the other shifts in the group, which the group exists to prevent."
+msgstr "Remove %name% from this task only? They stay on the other tasks in the group, which the group exists to prevent."
 
 msgid "manage.shift.staffing.flash.assigned_group"
-msgstr "%name% assigned as %role% to all %count% shifts in this group."
+msgstr "%name% assigned as %role% to all %count% tasks in this group."
 
 msgid "manage.shift.staffing.flash.removed_group"
-msgstr "%name% removed from all %count% shifts in this group."
+msgstr "%name% removed from all %count% tasks in this group."
 
 msgid "manage.index.card.shift_groups.title"
-msgstr "Shift Groups"
+msgstr "Task Groups"
 
 msgid "manage.index.card.shift_groups.desc"
-msgstr "Tie shifts together so a volunteer takes all of them or none."
+msgstr "Tie tasks together so a volunteer takes all of them or none."
 
 msgid "shift.group.error.load_failed"
-msgstr "The details of these linked shifts could not be loaded. Please try again."
+msgstr "The details of these linked tasks could not be loaded. Please try again."
 
 msgid "shift.group.error.no_dialog"
-msgstr "These shifts are taken together. Open the shift page to see them all."
+msgstr "These tasks are taken together. Open the task page to see them all."
 
-# --- shift group filters on the management screen ---
+# --- task group filters on the management screen ---
 
 msgid "common.label.day"
 msgstr "Day"
@@ -6962,16 +6962,16 @@ msgid "manage.shift_group.filter.all_audiences"
 msgstr "Any audience"
 
 msgid "manage.shift_group.filter.all_types"
-msgstr "Any shift type"
+msgstr "Any task type"
 
 msgid "manage.shift_group.filter.clear"
 msgstr "Clear"
 
 
-# --- assigning a planner selection to a shift group ---
+# --- assigning a planner selection to a task group ---
 
 msgid "planner.batch.group.label"
-msgstr "Shift group"
+msgstr "Task group"
 
 msgid "planner.batch.group.unchanged"
 msgstr "Leave unchanged"
@@ -6980,10 +6980,10 @@ msgid "planner.batch.group.remove"
 msgstr "Remove from any group"
 
 msgid "planner.batch.group.help"
-msgstr "Shifts in a group can only be taken together: a volunteer applying to one is signed up for all of them."
+msgstr "Tasks in a group can only be taken together: a volunteer applying to one is signed up for all of them."
 
 msgid "planner.batch.group.new_aria"
-msgstr "New shift group for the selected shifts"
+msgstr "New task group for the selected tasks"
 
 msgid "planner.batch.group.new_placeholder"
 msgstr "Group name"
@@ -6992,36 +6992,36 @@ msgid "planner.batch.group.new_submit"
 msgstr "Create"
 
 msgid "planner.batch.group.new_help"
-msgstr "Creates the group and puts the selected shifts in it straight away. The fields above still need Apply."
+msgstr "Creates the group and puts the selected tasks in it straight away. The fields above still need Apply."
 
 msgid "planner.batch.group.blank"
-msgstr "A shift group needs a name."
+msgstr "A task group needs a name."
 
 msgid "planner.batch.group.duplicate"
-msgstr "A shift group called \"%name%\" already exists in this department."
+msgstr "A task group called \"%name%\" already exists in this department."
 
 msgid "planner.batch.group.unknown"
-msgstr "That shift group could not be found."
+msgstr "That task group could not be found."
 
 msgid "planner.batch.group.other_department"
-msgstr "A shift group can only hold shifts from its own department."
+msgstr "A task group can only hold tasks from its own department."
 
 msgid "planner.batch.group.failed"
-msgstr "The shift group could not be created."
+msgstr "The task group could not be created."
 
 msgid "planner.batch.group.confirm_partial"
-msgstr "%count% volunteer(s) would end up on only part of this group. They are not added automatically; assign them from each shift's staffing screen. Continue?"
+msgstr "%count% volunteer(s) would end up on only part of this group. They are not added automatically; assign them from each task's staffing screen. Continue?"
 
-# --- shift group member picker ---
+# --- task group member picker ---
 
 msgid "manage.shift_group.picker.search"
 msgstr "Search"
 
 msgid "manage.shift_group.picker.search_placeholder"
-msgstr "Part of a shift title"
+msgstr "Part of a task title"
 
 msgid "manage.shift_group.picker.include_past"
-msgstr "Include shifts that have already ended"
+msgstr "Include tasks that have already ended"
 
 msgid "manage.shift_group.picker.past"
 msgstr "Ended"
@@ -7030,13 +7030,13 @@ msgid "manage.shift_group.picker.in_group"
 msgstr "Already in the group \"%name%\". Remove it from there first."
 
 msgid "manage.shift_group.picker.no_matches"
-msgstr "No shift in this department matches those filters."
+msgstr "No task in this department matches those filters."
 
 msgid "manage.shift_group.picker.capped"
-msgstr "Only the first %count% shifts are shown. Narrow the filters to see the rest."
+msgstr "Only the first %count% tasks are shown. Narrow the filters to see the rest."
 
 msgid "manage.shift_group.picker.add"
-msgstr "Add %count% selected shift(s)"
+msgstr "Add %count% selected task(s)"
 
 msgid "manage.shift_group.picker.clear_selection"
 msgstr "Clear selection"
@@ -7045,16 +7045,16 @@ msgid "manage.shift_group.picker.offscreen"
 msgstr "%count% more selected that the current filter does not show."
 
 msgid "manage.shift_group.picker.failed"
-msgstr "The shifts could not be added. Please try again."
+msgstr "The tasks could not be added. Please try again."
 
 msgid "manage.shift_group.flash.nothing_selected"
-msgstr "Pick at least one shift to add."
+msgstr "Pick at least one task to add."
 
 msgid "manage.shift_group.flash.invalid_token"
 msgstr "That form expired. Reload the page and try again."
 
 msgid "manage.shift_group.confirm.partial_members"
-msgstr "%count% volunteer(s) would end up on only part of this group. They are not added automatically; assign them from each shift's staffing screen. Continue?"
+msgstr "%count% volunteer(s) would end up on only part of this group. They are not added automatically; assign them from each task's staffing screen. Continue?"
 
 # ==========================================================================
 # Shift sign-up refusals - shared by the web modal, the flashes and /api/bot.
@@ -7063,19 +7063,19 @@ msgstr "%count% volunteer(s) would end up on only part of this group. They are n
 # ==========================================================================
 
 msgid "shift.refusal.past"
-msgstr "This shift has already ended."
+msgstr "This task has already ended."
 
 msgid "shift.refusal.already_signed_up"
-msgstr "You are already signed up for this shift."
+msgstr "You are already signed up for this task."
 
 msgid "shift.refusal.already_signed_up_group"
-msgstr "You are already signed up for every shift in this group."
+msgstr "You are already signed up for every task in this group."
 
 msgid "shift.refusal.overlap"
-msgstr "You are already booked for an overlapping shift."
+msgstr "You are already booked for an overlapping task."
 
 msgid "shift.refusal.not_checked_in"
-msgstr "You must be checked in at the event before applying to this shift."
+msgstr "You must be checked in at the event before applying to this task."
 
 msgid "shift.refusal.not_confirmed_member"
 msgstr "You are not a confirmed member of this volunteer type."
@@ -7084,50 +7084,50 @@ msgid "shift.refusal.missing_certifications"
 msgstr "This role requires %certifications%, which you do not currently hold."
 
 msgid "shift.refusal.role_not_requested"
-msgstr "This role is not requested for this shift."
+msgstr "This role is not requested for this task."
 
 msgid "shift.refusal.role_full"
 msgstr "This role is already fully staffed."
 
 msgid "shift.refusal.not_open"
-msgstr "This shift is not open for sign-up."
+msgstr "This task is not open for sign-up."
 
 msgid "shift.refusal.not_eligible"
-msgstr "You are not eligible for this shift."
+msgstr "You are not eligible for this task."
 
 msgid "shift.refusal.group_member"
 msgstr "\"%title%\" cannot be taken: %reason%"
 
 msgid "shift.refusal.choose_roles"
-msgstr "Choose a role for every shift in this group."
+msgstr "Choose a role for every task in this group."
 
 msgid "shift.refusal.hours_acknowledgement"
-msgstr "These shifts add %hours% hours and would take you past the recommended maximum of %maximum%. Confirm to continue."
+msgstr "These tasks add %hours% hours and would take you past the recommended maximum of %maximum%. Confirm to continue."
 
 msgid "shift.refusal.cancel_window"
-msgstr "Cancellation closed %hours% hour(s) before the shift starts."
+msgstr "Cancellation closed %hours% hour(s) before the task starts."
 
 msgid "shift.refusal.group_cancel_started"
-msgstr "These shifts are taken together and \"%title%\" has already started. Contact a manager to be taken off them."
+msgstr "These tasks are taken together and \"%title%\" has already started. Contact a manager to be taken off them."
 
 msgid "shift.refusal.group_cancel_window"
-msgstr "These shifts are taken together and cancellation for \"%title%\" closed %hours% hour(s) before it starts. Contact a manager to be taken off them."
+msgstr "These tasks are taken together and cancellation for \"%title%\" closed %hours% hour(s) before it starts. Contact a manager to be taken off them."
 
 # ==========================================================================
-# The shift dialog and its requirements block.
+# The task dialog and its requirements block.
 # ==========================================================================
 
 msgid "shift.action.view"
 msgstr "View"
 
 msgid "shift.modal.open_page"
-msgstr "Open shift page"
+msgstr "Open task page"
 
 msgid "shift.show.cannot_signup_short"
-msgstr "You cannot apply for this shift right now."
+msgstr "You cannot apply for this task right now."
 
 msgid "shift.requirement.heading"
-msgstr "Roles on this shift"
+msgstr "Roles on this task"
 
 msgid "shift.requirement.heading_for"
 msgstr "Roles on \"%shift%\""
@@ -7167,7 +7167,7 @@ msgid "manage.operations_config.field.board_pre_start_warn.label"
 msgstr "Imminent-start warning (minutes)"
 
 msgid "manage.operations_config.field.board_pre_start_warn.help"
-msgstr "How long before a shift starts an unfilled slot counts as urgent."
+msgstr "How long before a task starts an unfilled slot counts as urgent."
 
 msgid "manage.operations_config.field.board_max_continuous.label"
 msgstr "Continuous presence limit (minutes)"
@@ -7176,16 +7176,16 @@ msgid "manage.operations_config.field.board_max_continuous.help"
 msgstr "Flag a volunteer who has been present this long without a gap."
 
 msgid "manage.operations_config.field.board_max_sequential.label"
-msgstr "Back-to-back shift limit (minutes)"
+msgstr "Back-to-back task limit (minutes)"
 
 msgid "manage.operations_config.field.board_max_sequential.help"
-msgstr "Flag a volunteer whose consecutive assigned shifts add up to more than this."
+msgstr "Flag a volunteer whose consecutive assigned tasks add up to more than this."
 
 msgid "manage.operations_config.field.board_unattended.label"
 msgstr "Unattended tolerance (minutes)"
 
 msgid "manage.operations_config.field.board_unattended.help"
-msgstr "How long a running shift may have nobody present before it is flagged."
+msgstr "How long a running task may have nobody present before it is flagged."
 
 msgid "manage.operations_config.field.board_overwork_fraction.label"
 msgstr "Approaching-cap fraction"
@@ -7227,7 +7227,7 @@ msgid "manage.operations_config.field.board_page_size_staff.label"
 msgstr "Staff cards per page"
 
 msgid "manage.operations_config.field.board_page_size_shifts.label"
-msgstr "Shift rows per page"
+msgstr "Task rows per page"
 
 msgid "shift_manager.action.board.title"
 msgstr "Live Ops Board"
@@ -7242,7 +7242,7 @@ msgid "board.rail.departments"
 msgstr "Your departments"
 
 msgid "board.rail.leave"
-msgstr "Back to Shift Manager"
+msgstr "Back to Task Manager"
 
 msgid "board.nav.overview"
 msgstr "Overview"
@@ -7251,7 +7251,7 @@ msgid "board.nav.staff"
 msgstr "Staff"
 
 msgid "board.nav.shifts"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "board.date.previous"
 msgstr "Previous day"
@@ -7269,7 +7269,7 @@ msgid "board.staff.title"
 msgstr "Staff planned today"
 
 msgid "board.shifts.title"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "board.empty.no_data"
 msgstr "Nothing to show yet."
@@ -7278,7 +7278,7 @@ msgid "board.no_access.title"
 msgstr "No department to show"
 
 msgid "board.no_access.message"
-msgstr "You do not have board access to any department that runs shifts."
+msgstr "You do not have board access to any department that runs tasks."
 
 msgid "board.attention.understaffed_imminent.title"
 msgstr "%shift% starts soon and is short"
@@ -7308,7 +7308,7 @@ msgid "board.attention.hours.detail"
 msgstr "%hours% h of a recommended %cap% h for the event"
 
 msgid "board.attention.sequential.title"
-msgstr "%name% has %hours% of back-to-back shifts"
+msgstr "%name% has %hours% of back-to-back tasks"
 
 msgid "board.attention.sequential.detail"
 msgstr "Recommended limit %limit% in one stretch"
@@ -7332,13 +7332,13 @@ msgid "board.kpi.open_positions.hint"
 msgstr "need staffing now"
 
 msgid "board.kpi.active_shifts"
-msgstr "Active Shifts"
+msgstr "Active Tasks"
 
 msgid "board.kpi.active_shifts.hint"
 msgstr "running now"
 
 msgid "board.kpi.next_shift"
-msgstr "Next Shift"
+msgstr "Next Task"
 
 msgid "board.kpi.next_shift.none"
 msgstr "nothing else today"
@@ -7383,13 +7383,13 @@ msgid "board.attention.modal_title"
 msgstr "Attention needed (%count%)"
 
 msgid "board.open_shifts.title"
-msgstr "Open shifts"
+msgstr "Open tasks"
 
 msgid "board.open_shifts.meta"
 msgstr "%count% open"
 
 msgid "board.open_shifts.empty"
-msgstr "Every shift is staffed."
+msgstr "Every task is staffed."
 
 msgid "board.open_shifts.running_now"
 msgstr "running now"
@@ -7401,7 +7401,7 @@ msgid "board.open_shifts.foot"
 msgstr "%count% short"
 
 msgid "board.open_shifts.all"
-msgstr "All shifts →"
+msgstr "All tasks →"
 
 msgid "board.coming.title"
 msgstr "Coming next"
@@ -7443,7 +7443,7 @@ msgid "board.forecast.title"
 msgstr "Staffing forecast"
 
 msgid "board.forecast.meta"
-msgstr "needed = sum of shift requirements · planned = assigned volunteers"
+msgstr "needed = sum of task requirements · planned = assigned volunteers"
 
 msgid "board.forecast.time"
 msgstr "Time"
@@ -7494,13 +7494,13 @@ msgid "board.staff.today"
 msgstr "today"
 
 msgid "board.staff.shifts"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "board.staff.present_today"
 msgstr "Here today"
 
 msgid "board.staff.next"
-msgstr "Next shift"
+msgstr "Next task"
 
 msgid "board.status.on_duty"
 msgstr "Here"
@@ -7512,10 +7512,10 @@ msgid "board.status.off"
 msgstr "Not here"
 
 msgid "board.shifts.meta"
-msgstr "%total% shifts · %active% running"
+msgstr "%total% tasks · %active% running"
 
 msgid "board.shifts.empty"
-msgstr "No shifts scheduled for this day."
+msgstr "No tasks scheduled for this day."
 
 msgid "board.shifts.foot"
 msgstr "\"Call for help\" raises the application's existing call and notifies whoever it already reaches"
@@ -7539,7 +7539,7 @@ msgid "board.column.time"
 msgstr "Time"
 
 msgid "board.column.shift"
-msgstr "Shift"
+msgstr "Task"
 
 msgid "board.column.filled"
 msgstr "Filled"
@@ -7581,7 +7581,7 @@ msgid "board.roster.modal_title"
 msgstr "Roster - %shift%"
 
 msgid "board.roster.empty"
-msgstr "Nobody is on this shift yet."
+msgstr "Nobody is on this task yet."
 
 msgid "board.roster.ban_warning"
 msgstr "Reaching the no-show limit locks the volunteer's account."
@@ -7593,13 +7593,13 @@ msgid "manage.volunteer_type.repair.page.subtitle"
 msgstr "Find and fix users who finished onboarding without a Critter type."
 
 msgid "manage.volunteer_type.repair.action.back"
-msgstr "Back to Critter Types"
+msgstr "Back to Roles"
 
 msgid "manage.volunteer_type.repair.cause.heading"
 msgstr "No Critter type claims this role"
 
 msgid "manage.volunteer_type.repair.cause.explanation"
-msgstr "Onboarding picks the base type by its role, not its name. While a role is unclaimed, everyone finishing onboarding is given nothing and cannot take a shift. Fix this first: repairing the users below does not stop it happening again."
+msgstr "Onboarding picks the base type by its role, not its name. While a role is unclaimed, everyone finishing onboarding is given nothing and cannot take a task. Fix this first: repairing the users below does not stop it happening again."
 
 msgid "manage.volunteer_type.repair.cause.pick"
 msgstr "Type to use for the \"%role%\" role"
@@ -7617,7 +7617,7 @@ msgid "manage.volunteer_type.repair.affected.heading"
 msgstr "Affected users (%count%)"
 
 msgid "manage.volunteer_type.repair.affected.subtitle"
-msgstr "Onboarded, holding no Critter type at all, and therefore unable to join any shift."
+msgstr "Onboarded, holding no Critter type at all, and therefore unable to join any task."
 
 msgid "manage.volunteer_type.repair.affected.search"
 msgstr "Search by username"
@@ -7719,7 +7719,7 @@ msgid "backstage.security.user.title"
 msgstr "Location check-in: %name%"
 
 msgid "backstage.security.user.subtitle"
-msgstr "Entry status, today's shifts and the full history."
+msgstr "Entry status, today's tasks and the full history."
 
 msgid "backstage.security.card.identity"
 msgstr "Identity"
@@ -7728,7 +7728,7 @@ msgid "backstage.security.card.entry"
 msgstr "Entry"
 
 msgid "backstage.security.card.shifts"
-msgstr "Shifts today"
+msgstr "Tasks today"
 
 msgid "backstage.security.card.history"
 msgstr "History"
@@ -7764,7 +7764,7 @@ msgid "backstage.security.state.inside"
 msgstr "Checked in and inside the venue."
 
 msgid "backstage.security.shifts.none"
-msgstr "No shifts today."
+msgstr "No tasks today."
 
 msgid "backstage.security.history.none"
 msgstr "Never checked in."
@@ -7806,7 +7806,7 @@ msgid "backstage.security.refused.no_registration"
 msgstr "No registration number, so no wristband can be issued. Send them to the info desk."
 
 msgid "backstage.security.refused.no_shift"
-msgstr "No shift starting within %hours% hours and none under way."
+msgstr "No task starting within %hours% hours and none under way."
 
 msgid "backstage.security.flash.entered"
 msgstr "%name% was checked in."
@@ -7839,7 +7839,7 @@ msgid "manage.operations_config.field.security_checkin_window.label"
 msgstr "Location check-in window (seconds)"
 
 msgid "manage.operations_config.field.security_checkin_window.help"
-msgstr "How far ahead of a shift a Critter may collect a wristband. A shift already under way always qualifies."
+msgstr "How far ahead of a task a Critter may collect a wristband. A task already under way always qualifies."
 
 msgid "shift.filter.clear"
 msgstr "Clear filters"
@@ -7889,7 +7889,7 @@ msgid "manage.statistics.section.base"
 msgstr "Base numbers"
 
 msgid "manage.statistics.section.base_help"
-msgstr "Counted from the records. Draft shifts are left out, and time a person spent on two things at once is counted once."
+msgstr "Counted from the records. Draft tasks are left out, and time a person spent on two things at once is counted once."
 
 msgid "manage.statistics.section.fun"
 msgstr "Just for fun"
@@ -7898,7 +7898,7 @@ msgid "manage.statistics.section.fun_warning"
 msgstr "Estimates, not measurements. Each figure below multiplies a real total by the assumption printed beneath it. Treat them as entertainment, and keep them out of any report."
 
 msgid "manage.statistics.stat.shifts"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "manage.statistics.stat.people_active"
 msgstr "People who worked"
@@ -7919,7 +7919,7 @@ msgid "manage.statistics.stat.split"
 msgstr "Volunteers / staff who worked"
 
 msgid "manage.statistics.stat.departments"
-msgstr "Departments running shifts"
+msgstr "Departments running tasks"
 
 msgid "manage.statistics.stat.busiest"
 msgstr "busiest: %name%"
@@ -7934,7 +7934,7 @@ msgid "manage.statistics.card.hours"
 msgstr "Hours"
 
 msgid "manage.statistics.card.shifts"
-msgstr "Shifts by audience"
+msgstr "Tasks by audience"
 
 msgid "manage.statistics.hours.wallclock"
 msgstr "Wall-clock"
@@ -7964,7 +7964,7 @@ msgid "manage.statistics.shifts.audience"
 msgstr "Offered to"
 
 msgid "manage.statistics.shifts.count"
-msgstr "Shifts"
+msgstr "Tasks"
 
 msgid "manage.statistics.shifts.hours"
 msgstr "Hours"
@@ -7979,16 +7979,16 @@ msgid "manage.statistics.fun.empty.title"
 msgstr "Nothing to compare yet"
 
 msgid "manage.statistics.fun.empty.message"
-msgstr "Once shifts have been worked, this section fills up on its own."
+msgstr "Once tasks have been worked, this section fills up on its own."
 
 msgid "manage.statistics.fun.add_tallies"
 msgstr "Counted something by hand this event, like cups of coffee?"
 
 msgid "manage.statistics.fun.distance.caption"
-msgstr "kilometres walked on shift"
+msgstr "kilometres walked on task"
 
 msgid "manage.statistics.fun.distance.basis"
-msgstr "assumes %pace% km/h average movement while on shift"
+msgstr "assumes %pace% km/h average movement while on task"
 
 msgid "manage.statistics.fun.scale.basis"
 msgstr "reference distance: %km% km"
@@ -8033,7 +8033,7 @@ msgid "manage.statistics.fun.bananas.caption"
 msgstr "bananas of energy burned"
 
 msgid "manage.statistics.fun.bananas.basis"
-msgstr "assumes %kcal% kcal an hour on shift, 105 kcal a banana"
+msgstr "assumes %kcal% kcal an hour on task, 105 kcal a banana"
 
 msgid "manage.statistics.fun.coaches.caption"
 msgstr "coaches needed to move everyone"
@@ -8180,13 +8180,13 @@ msgid "manage.statistics.tallies.flash.saved"
 msgstr "Hand-counted figures saved."
 
 msgid "manage.statistics.stat.shifts_volunteer"
-msgstr "Volunteer shifts"
+msgstr "Volunteer tasks"
 
 msgid "manage.statistics.stat.shifts_staff"
-msgstr "Staff-only shifts"
+msgstr "Staff-only tasks"
 
 msgid "manage.statistics.stat.hours_scheduled"
-msgstr "Hours of shift scheduled"
+msgstr "Hours of task scheduled"
 
 msgid "manage.statistics.stat.average_hours"
 msgstr "Average hours per person"
@@ -8204,7 +8204,7 @@ msgid "manage.statistics.more.locations"
 msgstr "Locations used"
 
 msgid "manage.statistics.more.longest_shift"
-msgstr "Longest single shift (hours)"
+msgstr "Longest single task (hours)"
 
 msgid "manage.statistics.more.assignments"
 msgstr "Confirmed assignments"
