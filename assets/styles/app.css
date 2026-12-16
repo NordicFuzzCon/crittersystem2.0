@@ -292,3 +292,7 @@ body {
     z-index: 10;
     background: var(--tblr-bg-surface);
 }
+
+img.navbar-brand-image {
+  max-width: 32px;
+}
