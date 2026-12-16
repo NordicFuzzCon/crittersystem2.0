@@ -81,6 +81,9 @@
                                     </div>
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                    <a href="{{ path('app_profile') }}" class="dropdown-item">
+                                        {{ i.icon('id', {class: 'icon-1 me-2 text-muted'}) }}{{ 'settings.nav.view_profile'|trans }}
+                                    </a>
                                     <a href="{{ path('app_settings') }}" class="dropdown-item">
                                         {{ i.icon('settings', {class: 'icon-1 me-2 text-muted'}) }}{{ 'ui.user_menu.settings'|trans }}
                                     </a>
