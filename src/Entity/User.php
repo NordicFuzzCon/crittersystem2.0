@@ -653,6 +653,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $groups;
     }
 
+    /** Distinct groups with an unscoped assignment, including expired assignments for cleanup. */
+    public function getUnscopedGroups(): Collection
+    {
+        $groups = new ArrayCollection();
+        foreach ($this->groupAssignments as $assignment) {
+            if ($assignment->getDepartment() === null && !$groups->contains($assignment->getGroup())) {
+                $groups->add($assignment->getGroup());
+            }
+        }
+
+        return $groups;
+    }
+
+    public function hasUnscopedGroup(Group $group): bool
+    {
+        foreach ($this->groupAssignments as $assignment) {
+            if ($assignment->getGroup() === $group && $assignment->getDepartment() === null) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /** Add an unscoped, permanent membership (no-op if already present). */
     public function addGroup(Group $group): static
     {
@@ -679,6 +703,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         foreach ($this->groupAssignments as $assignment) {
             if ($assignment->getGroup() === $group) {
+                $this->groupAssignments->removeElement($assignment);
+            }
+        }
+
+        return $this;
+    }
+
+    /** Remove global memberships without affecting department-scoped assignments. */
+    public function removeUnscopedGroup(Group $group): static
+    {
+        foreach ($this->groupAssignments->toArray() as $assignment) {
+            if ($assignment->getGroup() === $group && $assignment->getDepartment() === null) {
                 $this->groupAssignments->removeElement($assignment);
             }
         }

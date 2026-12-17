@@ -20,6 +20,7 @@ use App\Repository\CertificationRepository;
 use App\Repository\GroupRepository;
 use App\Repository\UserCertificationRepository;
 use App\Repository\UserRepository;
+use App\Security\PrivilegeCatalog;
 use App\Service\InviteMailer;
 use App\Service\UsernameGenerator;
 use App\TwoFactor\StepUpGuard;
@@ -237,6 +238,10 @@ final class UserController extends AbstractController
         }
 
         if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('user-edit'.$user->getId(), (string) $request->request->get('_token'))) {
+                throw $this->createAccessDeniedException('Invalid CSRF token.');
+            }
+
             if ($user->canEditFullName() && $request->request->has('first_name')) {
                 $personal = $user->getPersonalData() ?? new PersonalData($user);
                 $personal->setFirstName($request->request->get('first_name') ?: null)
@@ -280,7 +285,7 @@ final class UserController extends AbstractController
 
         return $this->render('manage/user/edit.html.twig', [
             'user' => $user,
-            'assignableGroups' => $this->assignableGroups(),
+            'assignableGroups' => $this->assignableGroups($user),
             'allBadges' => $this->badges->findAllOrdered(),
             'canGrantCertifications' => $canGrantCertifications,
             'certifications' => $canGrantCertifications ? $this->userCertifications->findByUser($user) : [],
@@ -334,19 +339,35 @@ final class UserController extends AbstractController
      * Anyone short of a global admin is refused the elevated-role groups, so a sub-admin cannot
      * grant ROLE_ADMIN or ROLE_SUBADMIN.
      *
-     * @return Group[] groups the current user is allowed to assign
+     * @return Group[] globally assignable groups and existing global scoped groups that may be removed
      */
-    private function assignableGroups(): array
+    private function assignableGroups(?User $target = null): array
     {
         $all = $this->groups->findBy([], ['name' => 'ASC']);
+        $editable = array_values(array_filter(
+            $all,
+            fn (Group $group): bool => !$this->hasDepartmentScopedPrivileges($group)
+                || ($target !== null && $target->hasUnscopedGroup($group)),
+        ));
         if ($this->isGranted('global:admin')) {
-            return $all;
+            return $editable;
         }
 
         return array_values(array_filter(
-            $all,
+            $editable,
             static fn (Group $g): bool => !\in_array($g->getRole(), ['ROLE_ADMIN', 'ROLE_SUBADMIN'], true),
         ));
+    }
+
+    private function hasDepartmentScopedPrivileges(Group $group): bool
+    {
+        foreach ($group->getPrivileges() as $privilege) {
+            if (PrivilegeCatalog::isScoped($privilege->getName())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -357,12 +378,9 @@ final class UserController extends AbstractController
     private function grantsElevatedRole(User $user, array $groupUuids): bool
     {
         $current = [];
-        foreach ($user->getGroups() as $group) {
-            $current[(string) $group->getUuid()] = true;
-        }
-        foreach ($this->assignableGroups() as $group) {
+        foreach ($this->assignableGroups($user) as $group) {
             if (\in_array((string) $group->getUuid(), $groupUuids, true)
-                && !isset($current[(string) $group->getUuid()])
+                && !$user->hasUnscopedGroup($group)
                 && \in_array($group->getRole(), ['ROLE_ADMIN', 'ROLE_SUBADMIN'], true)) {
                 return true;
             }
@@ -381,18 +399,30 @@ final class UserController extends AbstractController
     private function syncGroups(User $user, array $groupUuids): void
     {
         $assignableByUuid = [];
-        foreach ($this->assignableGroups() as $g) {
+        $globallyAssignableByUuid = [];
+        foreach ($this->assignableGroups($user) as $g) {
             $assignableByUuid[(string) $g->getUuid()] = $g;
-        }
-
-        foreach ($user->getGroups() as $group) {
-            if (isset($assignableByUuid[(string) $group->getUuid()]) && !\in_array((string) $group->getUuid(), $groupUuids, true)) {
-                $user->removeGroup($group);
+            if (!$this->hasDepartmentScopedPrivileges($g)) {
+                $globallyAssignableByUuid[(string) $g->getUuid()] = $g;
             }
         }
+
+        $groupsToRemove = [];
+        foreach ($user->getGroupAssignments() as $assignment) {
+            $group = $assignment->getGroup();
+            $uuid = (string) $group->getUuid();
+            if ($assignment->getDepartment() === null
+                && isset($assignableByUuid[$uuid])
+                && !\in_array($uuid, $groupUuids, true)) {
+                $groupsToRemove[$uuid] = $group;
+            }
+        }
+        foreach ($groupsToRemove as $group) {
+            $user->removeUnscopedGroup($group);
+        }
         foreach ($groupUuids as $uuid) {
-            if (isset($assignableByUuid[$uuid])) {
-                $user->addGroup($assignableByUuid[$uuid]);
+            if (isset($globallyAssignableByUuid[$uuid])) {
+                $user->addGroup($globallyAssignableByUuid[$uuid]);
             }
         }
     }
