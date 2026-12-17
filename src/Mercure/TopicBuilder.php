@@ -41,7 +41,7 @@ final class TopicBuilder
      * in a department means that department's planner, grid, staffing and apply rows are visible, so
      * their change signals are too.
      */
-    private const DEPARTMENT_PRIVILEGES = ['shift:manage', 'shift:assign', 'assignment:manage', 'department:manage', 'board:view'];
+    private const DEPARTMENT_PRIVILEGES = ['shift:manage', 'shift:assign', 'assignment:manage', 'department:manage', 'department:member:manage', 'delegated:approve', 'board:view'];
 
     public function __construct(
         private readonly PrivilegeScopeResolver $scopes,
