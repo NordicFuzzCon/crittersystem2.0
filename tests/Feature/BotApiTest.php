@@ -244,7 +244,7 @@ final class BotApiTest extends DatabaseWebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSame('past', $this->json()['my_state']);
-        self::assertSame('This shift has already ended.', $this->json()['my_state_reason']);
+        self::assertSame('This task has already ended.', $this->json()['my_state_reason']);
     }
 
     /** Nothing to explain when the volunteer can simply apply. */

@@ -84,7 +84,7 @@ final class ShiftSignupServiceTest extends DatabaseTestCase
         $this->service()->signUp($user, $shift, $type);
         self::assertCount(1, $this->em->getRepository(ShiftEntry::class)->findAll());
 
-        self::assertSame('You are already signed up for this shift.', $this->service()->signUpError($user, $shift, $type));
+        self::assertSame('You are already signed up for this task.', $this->service()->signUpError($user, $shift, $type));
     }
 
     /** Once the last slot of a role is taken, the shift reads as full to everyone who is not on it. */
@@ -137,7 +137,7 @@ final class ShiftSignupServiceTest extends DatabaseTestCase
         $shift = $this->makeShift('-2 day 10:00', '-2 day 14:00', $type);
         $this->em->flush();
 
-        self::assertSame('This shift has already ended.', $this->service()->signUpError($user, $shift, $type));
+        self::assertSame('This task has already ended.', $this->service()->signUpError($user, $shift, $type));
     }
 
     public function testFullRoleIsRejected(): void
@@ -166,7 +166,7 @@ final class ShiftSignupServiceTest extends DatabaseTestCase
 
         $this->service()->signUp($user, $a, $type);
 
-        self::assertSame('You are already booked for an overlapping shift.', $this->service()->signUpError($user, $b, $type));
+        self::assertSame('You are already booked for an overlapping task.', $this->service()->signUpError($user, $b, $type));
         self::assertSame('overlap', $this->service()->eligibilityStatus($b, $user));
     }
 

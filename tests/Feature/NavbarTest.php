@@ -55,10 +55,10 @@ final class NavbarTest extends DatabaseWebTestCase
         $this->login('volunteer', PrivilegeCatalog::VOLUNTEER);
         $titles = $this->navTitles();
 
-        foreach (['News', 'My Shifts', 'Shifts', 'Critter Types', 'Locations', 'Bounty Board', 'Ask Info Desk', 'Certifications', 'FAQ'] as $expected) {
+        foreach (['News', 'My Tasks', 'Tasks', 'Roles', 'Locations', 'Bounty Board', 'Ask Info Desk', 'Certifications', 'FAQ'] as $expected) {
             self::assertContains($expected, $titles, "Volunteer should see {$expected}");
         }
-        foreach (['Home', 'Shift Manager', 'Departments', 'Backstage', 'Manage', 'Audit', 'Messages', 'Dashboard', 'Development'] as $absent) {
+        foreach (['Home', 'Task Manager', 'Departments', 'Backstage', 'Manage', 'Audit', 'Messages', 'Dashboard', 'Development'] as $absent) {
             self::assertNotContains($absent, $titles, "Volunteer should not see {$absent}");
         }
     }

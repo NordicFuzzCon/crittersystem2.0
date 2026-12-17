@@ -165,7 +165,7 @@ final class BackstageDistributeUserTest extends DatabaseWebTestCase
 
         $text = $this->client->getCrawler()->filter('body')->text();
         self::assertStringContainsString($volunteer->getName(), $text);
-        self::assertStringContainsString('Total shifts', $text);
+        self::assertStringContainsString('Total tasks', $text);
         self::assertStringContainsString('Planned arrival', $text);
     }
 
@@ -184,7 +184,7 @@ final class BackstageDistributeUserTest extends DatabaseWebTestCase
         self::assertResponseIsSuccessful();
 
         $html = (string) $this->client->getResponse()->getContent();
-        self::assertStringNotContainsString('Total shifts', $html);
+        self::assertStringNotContainsString('Total tasks', $html);
         self::assertStringNotContainsString('/users/'.$volunteer->getUuid(), $html, 'the page must not offer a link the profile will refuse');
 
         $this->client->request('GET', '/users/'.$volunteer->getUuid());
