@@ -103,7 +103,9 @@
 <div class="modal-footer">
   <button type="button" class="btn btn-link mr-auto" data-bs-dismiss="modal">{{ 'common.action.close'|trans }}</button>
 
-  <a href="{{ path('app_shift_show', {'id': shift.uuid}) }}" class="btn btn-outline-primary">{{ 'shift_manager.apply.detail.view_shift'|trans }}</a>
+  {% if is_granted('shift:view') %}
+    <a href="{{ path('app_shift_show', {'id': shift.uuid}) }}" class="btn btn-outline-primary">{{ 'shift_manager.apply.detail.view_shift'|trans }}</a>
+  {% endif %}
 
   {% if is_granted('shift:manage', shift) %}
     <a href="{{ path('app_manage_shift_needs', {'id': shift.uuid}) }}" class="btn btn-outline-primary">{{ 'shift_manager.apply.detail.manage_needs'|trans }}</a>
