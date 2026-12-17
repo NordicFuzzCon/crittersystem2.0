@@ -49,13 +49,7 @@ final class DepartmentMemberController extends AbstractController
 
         if (!$user instanceof User || $position === null) {
             $this->addFlash('danger', new TranslatableMessage('department.flash.pick_user_position'));
-        } 
-        /**
-         * Disabled for now as we currently cannot support SSO-Mapped departments.
-         */
-        /* elseif ($user->isSsoManaged()) {
-            $this->addFlash('danger', new TranslatableMessage('department.flash.sso_add'));
-        } */
+        }
         else {
             $this->members->setPosition($department, $user, $position);
             $this->addFlash('success', new TranslatableMessage('department.flash.added', ['%name%' => $user->getName(), '%position%' => lcfirst($position->label())]));
@@ -71,15 +65,8 @@ final class DepartmentMemberController extends AbstractController
         $position = DepartmentPosition::tryFrom($request->request->getString('position'));
 
         if ($this->valid($request, 'position', $department, $userId) && $position !== null) {
-          /**
-           * Disabled for now as we currently cannot support SSO-Mapped departments.
-           */
-            /* if ($userId->isSsoManaged()) {
-                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_position'));
-            } else { */
-                $this->members->setPosition($department, $userId, $position);
-                $this->addFlash('success', new TranslatableMessage('department.flash.now_position', ['%name%' => $userId->getName(), '%position%' => lcfirst($position->label())]));
-            // }
+            $this->members->setPosition($department, $userId, $position);
+            $this->addFlash('success', new TranslatableMessage('department.flash.now_position', ['%name%' => $userId->getName(), '%position%' => lcfirst($position->label())]));
         }
 
         return $this->back($department);
@@ -102,15 +89,8 @@ final class DepartmentMemberController extends AbstractController
     public function remove(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
         if ($this->valid($request, 'remove', $department, $userId)) {
-          /**
-           * Disabled for now as we currently cannot support SSO-Mapped departments.
-           */
-            /* if ($userId->isSsoManaged()) {
-                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_remove'));
-            } else { */
-                $this->members->remove($department, $userId);
-                $this->addFlash('success', new TranslatableMessage('department.flash.removed', ['%name%' => $userId->getName()]));
-            //}
+            $this->members->remove($department, $userId);
+            $this->addFlash('success', new TranslatableMessage('department.flash.removed', ['%name%' => $userId->getName()]));
         }
 
         return $this->back($department);
