@@ -7,6 +7,7 @@ use App\Entity\Group;
 use App\Entity\Privilege;
 use App\Entity\SsoGroupMapping;
 use App\Entity\User;
+use App\Entity\UserGroupAssignment;
 use App\Enum\DepartmentPosition;
 use App\Service\DepartmentMemberService;
 use App\Tests\DatabaseWebTestCase;
@@ -49,6 +50,51 @@ final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
         $this->em->flush();
 
         $this->client->loginUser($user);
+    }
+
+    private function scopedManager(): User
+    {
+        $privilege = new Privilege('department:member:manage');
+        $group = new Group('Department A managers', 'department-a-managers', 'ROLE_STAFF');
+        $this->em->persist($privilege);
+        $group->addPrivilege($privilege);
+        $this->em->persist($group);
+
+        $manager = new User();
+        $manager->setName('department-a-manager')
+            ->setEmail('department-a-manager@example.com')
+            ->setApiKey(bin2hex(random_bytes(16)))
+            ->setPassword('x');
+        $manager->completeOnboarding();
+        $this->em->persist($manager);
+        $this->em->persist($manager->assignGroup($group, $this->department));
+        $this->em->flush();
+
+        return $manager;
+    }
+
+    private function departmentB(): Department
+    {
+        $department = new Department('Registration', 'registration');
+        $this->em->persist($department);
+        $this->em->flush();
+
+        return $department;
+    }
+
+    /** @return list<array{id: int|null, user: string, group: string, expiresAt: ?string}> */
+    private function assignmentSnapshot(Department $department): array
+    {
+        $assignments = $this->em->getRepository(UserGroupAssignment::class)->findBy(['department' => $department]);
+        $snapshot = array_map(static fn (UserGroupAssignment $assignment): array => [
+            'id' => $assignment->getId(),
+            'user' => (string) $assignment->getUser()->getUuid(),
+            'group' => $assignment->getGroup()->getSlug(),
+            'expiresAt' => $assignment->getExpiresAt()?->format(DATE_ATOM),
+        ], $assignments);
+        usort($snapshot, static fn (array $left, array $right): int => $left['id'] <=> $right['id']);
+
+        return $snapshot;
     }
 
     private function member(string $name, bool $sso = false): User
@@ -231,5 +277,82 @@ final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
 
         self::assertResponseStatusCodeSame(403, 'authorization is checked before the token');
         self::assertNull($this->positions()->positionOf($this->department, $user));
+    }
+
+    public function testDepartmentManagerCannotChangeAnotherDepartmentsMembers(): void
+    {
+        $manager = $this->scopedManager();
+        $departmentB = $this->departmentB();
+        $target = $this->member('department-b-member');
+        $this->positions()->setPosition($departmentB, $target, DepartmentPosition::STAFF);
+        $this->client->loginUser($manager);
+
+        $departmentAUrl = $this->showUrl();
+        $departmentBUrl = '/departments/'.$departmentB->getUuid();
+        $departmentBId = $departmentB->getId();
+        $before = $this->assignmentSnapshot($departmentB);
+
+        $this->client->request('GET', $departmentAUrl.'/assignable-search?q=department');
+        self::assertResponseIsSuccessful('the fixture manager has permission in department A');
+
+        $this->client->request('POST', $departmentBUrl.'/members/add', [
+            '_token' => 'invalid',
+            'user' => $target->getUuid(),
+            'position' => DepartmentPosition::STAFF->value,
+        ]);
+        self::assertResponseStatusCodeSame(403, 'adding a member is scoped to the target department');
+
+        $this->client->request('POST', $departmentBUrl.'/members/'.$target->getUuid().'/position', [
+            '_token' => 'invalid',
+            'position' => DepartmentPosition::MANAGER->value,
+        ]);
+        self::assertResponseStatusCodeSame(403, 'changing a position is scoped to the target department');
+
+        $this->client->request('POST', $departmentBUrl.'/members/'.$target->getUuid().'/remove', [
+            '_token' => 'invalid',
+        ]);
+        self::assertResponseStatusCodeSame(403, 'removing a member is scoped to the target department');
+
+        $this->em->clear();
+        $reloadedDepartmentB = $this->em->getRepository(Department::class)->find($departmentBId);
+        self::assertInstanceOf(Department::class, $reloadedDepartmentB);
+        self::assertSame($before, $this->assignmentSnapshot($reloadedDepartmentB));
+    }
+
+    public function testDepartmentManagerCannotAssignThemselvesInAnotherDepartment(): void
+    {
+        $manager = $this->scopedManager();
+        $departmentB = $this->departmentB();
+        $target = $this->member('department-b-member');
+        $this->positions()->setPosition($departmentB, $target, DepartmentPosition::STAFF);
+        $this->client->loginUser($manager);
+
+        $departmentBUrl = '/departments/'.$departmentB->getUuid();
+        $departmentBId = $departmentB->getId();
+        $before = $this->assignmentSnapshot($departmentB);
+
+        $this->client->request('POST', $departmentBUrl.'/members/'.$manager->getUuid().'/position', [
+            '_token' => 'invalid',
+            'position' => DepartmentPosition::MANAGER->value,
+        ]);
+
+        self::assertResponseStatusCodeSame(403);
+        $this->em->clear();
+        $reloadedDepartmentB = $this->em->getRepository(Department::class)->find($departmentBId);
+        self::assertInstanceOf(Department::class, $reloadedDepartmentB);
+        self::assertSame($before, $this->assignmentSnapshot($reloadedDepartmentB));
+    }
+
+    public function testDepartmentAssignableSearchIsScopedToManagersDepartment(): void
+    {
+        $manager = $this->scopedManager();
+        $departmentB = $this->departmentB();
+        $this->client->loginUser($manager);
+
+        $this->client->request('GET', $this->showUrl().'/assignable-search?q=member');
+        self::assertResponseIsSuccessful('the manager can search in department A');
+
+        $this->client->request('GET', '/departments/'.$departmentB->getUuid().'/assignable-search?q=member');
+        self::assertResponseStatusCodeSame(403);
     }
 }

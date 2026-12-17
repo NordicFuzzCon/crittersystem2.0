@@ -38,7 +38,7 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/members/add', name: 'app_department_add_member', methods: ['POST'], requirements: ['id' => Requirement::UUID])]
-    #[IsGranted('department:member:manage')]
+    #[IsGranted('department:member:manage', subject: 'department')]
     public function add(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, Request $request): Response
     {
         if (!$this->isCsrfTokenValid('addmember'.$department->getId(), (string) $request->request->get('_token'))) {
@@ -63,10 +63,16 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/members/{userId}/position', name: 'app_department_set_position', methods: ['POST'], requirements: ['id' => Requirement::UUID, 'userId' => Requirement::UUID])]
-    #[IsGranted('department:member:manage')]
+    #[IsGranted('department:member:manage', subject: 'department')]
     public function setPosition(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
         $position = DepartmentPosition::tryFrom($request->request->getString('position'));
+
+        // If the user is not an admin, they cannot change their own position. This is a security measure to prevent privilege escalation.
+        if ($userId === $this->getUser() && !$this->isGranted('ROLE_ADMIN')) {
+            $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_change_own_position'));
+            return $this->back($department);
+        }
 
         if ($this->valid($request, 'position', $department, $userId) && $position !== null) {
             try {
@@ -93,9 +99,15 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/members/{userId}/remove', name: 'app_department_remove_member', methods: ['POST'], requirements: ['id' => Requirement::UUID, 'userId' => Requirement::UUID])]
-    #[IsGranted('department:member:manage')]
+    #[IsGranted('department:member:manage', subject: 'department')]
     public function remove(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
+        // If the user is not an admin, they cannot remove their own membership. This is a security measure to prevent privilege escalation.
+        if ($userId === $this->getUser() && !$this->isGranted('ROLE_ADMIN')) {
+            $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_remove_own_membership'));
+            return $this->back($department);
+        }
+
         if ($this->valid($request, 'remove', $department, $userId)) {
             try {
                 $this->members->remove($department, $userId);
@@ -109,9 +121,15 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/delegated/{reqId}/{decision<approve|reject>}', name: 'app_department_delegated_decide', methods: ['POST'], requirements: ['id' => Requirement::UUID, 'reqId' => Requirement::UUID])]
-    #[IsGranted('delegated:approve')]
+    #[IsGranted('delegated:approve', subject: 'department')]
     public function decide(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['reqId' => 'uuid'])] DelegatedManagerRequest $reqId, string $decision, Request $request): Response
     {
+        // If the user is not an admin, they cannot approve or reject their own delegated request. This is a security measure to prevent privilege escalation.
+        if ($reqId->getUser() === $this->getUser() && !$this->isGranted('ROLE_ADMIN')) {
+            $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_decide_own_delegated_request'));
+            return $this->back($department);
+        }
+
         if ($this->isCsrfTokenValid('delegated'.$reqId->getId(), (string) $request->request->get('_token'))
             && $reqId->getDepartment()->getId() === $department->getId()) {
             if ($decision === 'approve') {
