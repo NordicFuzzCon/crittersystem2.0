@@ -21,7 +21,7 @@
 
     <div class="mb-2">
       <label class="form-label" for="edit-title-{{ shift.uuid }}">{{ 'common.label.title'|trans }}</label>
-      <input type="text" class="form-control" id="edit-title-{{ shift.uuid }}" name="title" value="{{ shift.title }}">
+      <input type="text" class="form-control" id="edit-title-{{ shift.uuid }}" name="title" value="{{ shift.title }}" maxlength="{{ constant('App\\Entity\\Shift::TITLE_MAX_LENGTH') }}">
     </div>
     <div class="mb-2">
       <label class="form-label" for="edit-description-{{ shift.uuid }}">{{ 'common.label.description'|trans }}</label>

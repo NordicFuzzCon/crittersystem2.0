@@ -48,7 +48,10 @@ final class ShiftFormType extends AbstractType
         $tz = $this->display->timezone()->getName();
 
         $builder
-            ->add('title', TextType::class, ['label' => 'common.label.title'])
+            ->add('title', TextType::class, [
+              'label' => 'common.label.title',
+              'attr' => ['maxlength' => Shift::TITLE_MAX_LENGTH],
+            ])
             ->add('description', TextareaType::class, [
                 'label' => 'common.label.description',
                 'required' => false,
