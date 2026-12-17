@@ -76,7 +76,7 @@ final class PlannerDraftStore
     }
 
     /**
-     * Duplicate a shift, creating a new draft shift with the same basic details, omitting entries and group membership. 
+     * Duplicate a shift, creating a new draft shift with the same basic details, omitting entries, shift matrix positions and group membership. 
      */
     public function duplicate(
         Shift $shift,

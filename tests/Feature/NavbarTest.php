@@ -72,7 +72,7 @@ final class NavbarTest extends DatabaseWebTestCase
         $this->login('staff', ['message:use', 'shift:view', 'manageshifts:view'], 'ROLE_STAFF');
         $titles = $this->navTitles();
 
-        self::assertContains('Shift Manager', $titles);
+        self::assertContains('Task Manager', $titles);
         self::assertContains('Departments', $titles);
         self::assertContains('Messages', $titles);
         self::assertNotContains('Ask Info Desk', $titles);
