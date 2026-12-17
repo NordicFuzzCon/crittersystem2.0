@@ -30,7 +30,7 @@ class OperationalStatusService
     public const DURATIONS = [30, 60, 120];
 
     private const LABELS = [
-        self::NO_SHIFTS => 'No Shifts',
+        self::NO_SHIFTS => 'No Tasks',
         self::FREE_TO_HELP => 'Free to help',
         self::NOT_AVAILABLE => 'Not available',
     ];

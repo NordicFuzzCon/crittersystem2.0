@@ -55,6 +55,11 @@ final class CheckInPolicy
     /** Whether applying to this shift requires the applicant to be checked in. */
     public function requiresCheckin(Shift $shift): bool
     {
+        // If the global toggle is off, no shift requires check-in regardless of phase or per-shift override.
+        if (!$this->isCheckInEnabled()) {
+            return false;
+        }
+
         if ($shift->isRequireCheckin()) {
             return true;
         }
@@ -64,7 +69,17 @@ final class CheckInPolicy
 
     public function isCheckedIn(User $user): bool
     {
+        // This extra check is required as some logic paths exclusively check the user rather then checking if the shift/event requires check-in.
+        if (!$this->isCheckInEnabled()) {
+            return true;
+        }
+
         return $user->getState()?->isArrived() ?? false;
+    }
+
+    public function isCheckInEnabled(): bool
+    {
+        return $this->config->getBool(EventConfigStore::KEY_CHECKIN_REQUIRED, EventConfigStore::DEFAULT_CHECKIN_REQUIRED);
     }
 
     /**

@@ -3500,6 +3500,9 @@ msgstr "Bearbeitungsfenster für Nachrichten (Sekunden)"
 msgid "manage.operations_config.field.messages_enabled.label"
 msgstr "Nachrichtenfunktion aktivieren"
 
+msgid "manage.operations_config.field.checkin_required.label"
+msgstr "Check-in-Funktion aktivieren"
+
 msgid "manage.operations_config.field.night_end.label"
 msgstr "Endstunde des Nachtbonus (0–24)"
 
