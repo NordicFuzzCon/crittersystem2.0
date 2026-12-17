@@ -18,6 +18,17 @@
       <input type="hidden" name="department" value="{{ department.uuid }}">
 
       <div class="mb-3">
+        <label class="form-label" for="add-title">{{ 'common.label.title'|trans }}</label>
+        <input type="text" class="form-control" id="add-title" name="title" placeholder="{{ 'planner.modal_add.title_placeholder'|trans }}" maxlength="{{ constant('App\\Entity\\Shift::TITLE_MAX_LENGTH') }}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="add-description">{{ 'common.label.description'|trans }}</label>
+        <textarea class="form-control" id="add-description" name="description" rows="2"
+                        maxlength="{{ constant('App\\Entity\\Shift::DESCRIPTION_MAX_LENGTH') }}"></textarea>
+      </div>
+
+      <div class="mb-3">
         <label class="form-label">{{ 'planner.wizard.field.days'|trans }}</label>
         <div class="row g-2">
           {% for day in days %}

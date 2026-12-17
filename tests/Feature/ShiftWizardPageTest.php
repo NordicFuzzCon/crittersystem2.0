@@ -46,6 +46,24 @@ final class ShiftWizardPageTest extends DatabaseWebTestCase
         return $dept;
     }
 
+    private function postWizard(Department $dept, array $fields = []): void
+    {
+        $crawler = $this->client->request('GET', '/manage-shifts/wizard?department='.$dept->getUuid());
+        self::assertResponseIsSuccessful();
+        $token = $crawler->filter('input[name="_token"]')->attr('value');
+
+        $this->client->request('POST', '/manage-shifts/wizard', array_merge([
+            '_token' => $token,
+            'department' => $dept->getUuid(),
+            'custom_dates' => '2026-06-01, 2026-06-02',
+            'start_time' => '10:00',
+            'end_time' => '14:00',
+            'slot_minutes' => 120,
+            'audience' => 'department_staff',
+            'task' => $this->task->getUuid(),
+        ], $fields));
+    }
+
     public function testWizardGeneratesDraftShifts(): void
     {
         $dept = $this->login();
@@ -69,5 +87,69 @@ final class ShiftWizardPageTest extends DatabaseWebTestCase
         $shifts = $this->em->getRepository(Shift::class)->findAll();
         self::assertCount(4, $shifts, '2 slots × 2 days');
         self::assertSame(ShiftState::DRAFT, $shifts[0]->getState());
+    }
+
+    public function testWizardUsesProvidedTitleAndDescription(): void
+    {
+        $dept = $this->login();
+
+        $this->postWizard($dept, [
+            'title' => 'Emergency Coverage',
+            'description' => 'Meet at the loading bay.',
+        ]);
+
+        self::assertResponseRedirects();
+        $shifts = $this->em->getRepository(Shift::class)->findAll();
+        self::assertCount(4, $shifts);
+        foreach ($shifts as $shift) {
+            self::assertSame('Emergency Coverage', $shift->getTitle());
+            self::assertSame('Meet at the loading bay.', $shift->getDescription());
+        }
+    }
+
+    public function testWizardLeavesEmptyTitleAsTaskName(): void
+    {
+        $dept = $this->login();
+
+        $this->postWizard($dept, ['title' => '']);
+
+        self::assertResponseRedirects();
+        $shifts = $this->em->getRepository(Shift::class)->findAll();
+        self::assertCount(4, $shifts);
+        foreach ($shifts as $shift) {
+            self::assertSame('Briefing', $shift->getTitle());
+        }
+    }
+
+    public function testWizardRejectsAnOverlongDescription(): void
+    {
+        $dept = $this->login();
+
+        $this->postWizard($dept, [
+            'description' => str_repeat('a', Shift::DESCRIPTION_MAX_LENGTH + 1),
+        ]);
+
+        self::assertResponseRedirects();
+        self::assertContains(
+            'The description may not exceed '.Shift::DESCRIPTION_MAX_LENGTH.' characters.',
+            $this->client->getRequest()->getSession()->getFlashBag()->peek('danger'),
+        );
+        self::assertCount(0, $this->em->getRepository(Shift::class)->findAll());
+    }
+
+    public function testWizardRejectsAnOverlongTitle(): void
+    {
+        $dept = $this->login();
+
+        $this->postWizard($dept, [
+            'title' => str_repeat('a', Shift::TITLE_MAX_LENGTH + 1),
+        ]);
+
+        self::assertResponseRedirects();
+        self::assertContains(
+            'The title may not exceed '.Shift::TITLE_MAX_LENGTH.' characters.',
+            $this->client->getRequest()->getSession()->getFlashBag()->peek('danger'),
+        );
+        self::assertCount(0, $this->em->getRepository(Shift::class)->findAll());
     }
 }

@@ -22,6 +22,7 @@ class Shift
     use HasPublicUuid;
 
     public const DESCRIPTION_MAX_LENGTH = 2000;
+    public const TITLE_MAX_LENGTH = 255;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -30,7 +31,7 @@ class Shift
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Assert\Length(max: 255)]
+    #[Assert\Length(max: self::TITLE_MAX_LENGTH)]
     private string $title;
 
     /** Reaches anonymous callers through the public API and volunteers' calendars via iCal. */

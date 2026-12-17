@@ -53,6 +53,7 @@ final class PlannerDraftStore
         ?string $description = null,
     ): Shift {
         $this->assertInterval($startsAt, $endsAt);
+        $this->assertTitle($title);
         $this->assertDescription($description);
 
         $shift = (new Shift())
@@ -150,6 +151,9 @@ final class PlannerDraftStore
      */
     public function updateDetails(Shift $shift, array $fields, ?User $author = null): Shift
     {
+        if (\array_key_exists('title', $fields)) {
+            $this->assertTitle($fields['title']);
+        }
         if (\array_key_exists('description', $fields)) {
             $this->assertDescription($fields['description']);
         }
@@ -266,6 +270,13 @@ final class PlannerDraftStore
     {
         if ($description !== null && mb_strlen($description) > Shift::DESCRIPTION_MAX_LENGTH) {
             throw new \InvalidArgumentException(\sprintf('The description may not exceed %d characters.', Shift::DESCRIPTION_MAX_LENGTH));
+        }
+    }
+
+    private function assertTitle(?string $title): void
+    {
+        if ($title !== null && mb_strlen($title) > Shift::TITLE_MAX_LENGTH) {
+            throw new \InvalidArgumentException(\sprintf('The title may not exceed %d characters.', Shift::TITLE_MAX_LENGTH));
         }
     }
 

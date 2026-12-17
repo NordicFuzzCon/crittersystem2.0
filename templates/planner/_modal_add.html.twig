@@ -20,7 +20,7 @@
           <div class="row g-3">
             <div class="col-12">
               <label class="form-label" for="add-title">{{ 'common.label.title'|trans }}</label>
-              <input type="text" class="form-control" id="add-title" name="title" placeholder="{{ 'planner.modal_add.title_placeholder'|trans }}">
+              <input type="text" class="form-control" id="add-title" name="title" placeholder="{{ 'planner.modal_add.title_placeholder'|trans }}" maxlength="{{ constant('App\\Entity\\Shift::TITLE_MAX_LENGTH') }}">
             </div>
             <div class="col-12">
               <label class="form-label" for="add-description">{{ 'common.label.description'|trans }}</label>
