@@ -141,8 +141,7 @@
                         {% endif %}
                       {% endfor %}
                       {% if canManage or canRequest %}<div class="dropdown-divider"></div>{% endif %}
-                      {# SSO owns the position of an SSO-managed user; the next login would undo any change made here. #}
-                      {% if canManage and not u.ssoManaged %}
+                      {% if canManage %}
                         {% for p in positions %}
                           {% if members.positions[u.id] is not defined or members.positions[u.id] != p %}
                             <form method="post" action="{{ path('app_department_set_position', {id: department.uuid, userId: u.uuid}) }}">

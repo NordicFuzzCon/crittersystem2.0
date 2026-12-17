@@ -11,9 +11,8 @@ use App\Service\DepartmentMemberService;
 use App\Tests\DatabaseWebTestCase;
 
 /**
- * Non-SSO department staffing: an admin or sub-admin places a user in a department and moves them
- * between positions. SSO-provisioned users are refused, because the identity provider recomputes
- * their position on every sign-in and would undo the change.
+ * Department staffing: an admin or sub-admin places users in departments and moves them between
+ * positions, including users provisioned through SSO.
  */
 final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
 {
@@ -115,11 +114,7 @@ final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
         self::assertSame(DepartmentPosition::SHIFT_MANAGER, $this->positions()->positionOf($this->department, $user));
     }
 
-    /**
-     * An SSO-managed user's position is owned by the provider: the form is not offered, and the
-     * route refuses the post even when the form is forged, so the UI is not the only guard.
-     */
-    public function testAnSsoUsersPositionIsNotOfferedOrAccepted(): void
+    public function testAnSsoUsersPositionCanBeChanged(): void
     {
         $this->loginSubAdmin();
         $user = $this->member('carol', sso: true);
@@ -127,18 +122,21 @@ final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
 
         $action = $this->showUrl().'/members/'.$user->getUuid().'/position';
         $crawler = $this->client->request('GET', $this->showUrl());
-        self::assertCount(0, $crawler->filter(sprintf('form[action="%s"]', $action)), 'no position form is offered');
+        $forms = $crawler->filter(sprintf('form[action="%s"]', $action));
+        self::assertGreaterThan(0, $forms->count(), 'position forms are offered');
+        $form = $forms->first();
 
-        $addToken = $crawler->filter(sprintf('form[action="%s"] input[name="_token"]', $this->showUrl().'/members/add'))->attr('value');
+        $token = $form->filter('input[name="_token"]')->attr('value');
         $this->client->request('POST', $action, [
-            '_token' => $addToken,
+            '_token' => $token,
             'position' => DepartmentPosition::MANAGER->value,
         ]);
 
+        self::assertResponseRedirects($this->showUrl());
         self::assertSame(
-            DepartmentPosition::STAFF,
+            DepartmentPosition::MANAGER,
             $this->positions()->positionOf($this->department, $user),
-            'the identity provider owns an SSO position',
+            "a manager can change an SSO-managed member's department position",
         );
     }
 
