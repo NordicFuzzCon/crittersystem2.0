@@ -5,6 +5,7 @@ namespace App\Tests\Feature;
 use App\Entity\Department;
 use App\Entity\Group;
 use App\Entity\Privilege;
+use App\Entity\SsoGroupMapping;
 use App\Entity\User;
 use App\Enum\DepartmentPosition;
 use App\Service\DepartmentMemberService;
@@ -74,6 +75,14 @@ final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
         return '/departments/'.$this->department->getUuid();
     }
 
+    private function mapDepartmentToSso(): void
+    {
+        $this->em->persist((new SsoGroupMapping('group-'.bin2hex(random_bytes(4))))
+            ->setName($this->department->getName())
+            ->setDepartment($this->department));
+        $this->em->flush();
+    }
+
     /** CSRF tokens are bound to the session, so they are read back off the rendered page. */
     private function token(string $formAction): string
     {
@@ -138,6 +147,67 @@ final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
             $this->positions()->positionOf($this->department, $user),
             "a manager can change an SSO-managed member's department position",
         );
+    }
+
+    public function testMappedSsoDepartmentRejectsManualSsoPositionChange(): void
+    {
+        $this->loginSubAdmin();
+        $user = $this->member('mapped-position', sso: true);
+        $this->positions()->setPosition($this->department, $user, DepartmentPosition::STAFF);
+
+        $action = $this->showUrl().'/members/'.$user->getUuid().'/position';
+        $token = $this->token($action);
+        $this->mapDepartmentToSso();
+        $crawler = $this->client->request('GET', $this->showUrl());
+        self::assertCount(0, $crawler->filter(sprintf('form[action="%s"]', $action)));
+
+        $this->client->request('POST', $action, [
+            '_token' => $token,
+            'position' => DepartmentPosition::MANAGER->value,
+        ]);
+
+        self::assertResponseRedirects($this->showUrl());
+        self::assertSame(DepartmentPosition::STAFF, $this->positions()->positionOf($this->department, $user));
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('body', 'SSO-provisioned positions are set by the identity provider.');
+    }
+
+    public function testMappedSsoDepartmentRejectsManualSsoMemberRemoval(): void
+    {
+        $this->loginSubAdmin();
+        $user = $this->member('mapped-removal', sso: true);
+        $this->positions()->setPosition($this->department, $user, DepartmentPosition::STAFF);
+
+        $action = $this->showUrl().'/members/'.$user->getUuid().'/remove';
+        $token = $this->token($action);
+        $this->mapDepartmentToSso();
+        $this->client->request('POST', $action, [
+            '_token' => $token,
+        ]);
+
+        self::assertResponseRedirects($this->showUrl());
+        self::assertSame(DepartmentPosition::STAFF, $this->positions()->positionOf($this->department, $user));
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('body', 'SSO-provisioned memberships cannot be removed here.');
+    }
+
+    public function testMappedSsoDepartmentRejectsManualSsoMemberAddition(): void
+    {
+        $this->loginSubAdmin();
+        $user = $this->member('mapped-add', sso: true);
+        $action = $this->showUrl().'/members/add';
+        $token = $this->token($action);
+        $this->mapDepartmentToSso();
+        $this->client->request('POST', $action, [
+            '_token' => $token,
+            'user' => $user->getUuid(),
+            'position' => DepartmentPosition::STAFF->value,
+        ]);
+
+        self::assertResponseRedirects($this->showUrl());
+        self::assertNull($this->positions()->positionOf($this->department, $user));
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('body', 'SSO-provisioned users are placed by the identity provider.');
     }
 
     public function testAMemberWithoutTheManagePrivilegeIsDenied(): void

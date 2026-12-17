@@ -141,7 +141,7 @@
                         {% endif %}
                       {% endfor %}
                       {% if canManage or canRequest %}<div class="dropdown-divider"></div>{% endif %}
-                      {% if canManage %}
+                      {% if canManage and (not ssoManagedDepartment or not u.ssoManaged) %}
                         {% for p in positions %}
                           {% if members.positions[u.id] is not defined or members.positions[u.id] != p %}
                             <form method="post" action="{{ path('app_department_set_position', {id: department.uuid, userId: u.uuid}) }}">
@@ -158,7 +158,7 @@
                           <button class="dropdown-item" type="submit">{{ 'department.show.action.request_delegated'|trans }}</button>
                         </form>
                       {% endif %}
-                      {% if canManage and not u.ssoManaged %}
+                      {% if canManage and (not ssoManagedDepartment or not u.ssoManaged) %}
                         <form method="post" action="{{ path('app_department_remove_member', {id: department.uuid, userId: u.uuid}) }}"
                               data-controller="confirm" data-confirm-message-value="{{ 'department.show.confirm.remove'|trans }}">
                           <input type="hidden" name="_token" value="{{ csrf_token('remove' ~ department.id ~ '-' ~ u.id) }}">

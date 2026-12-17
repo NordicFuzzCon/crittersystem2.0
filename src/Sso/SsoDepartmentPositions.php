@@ -22,7 +22,8 @@ use Psr\Log\LoggerInterface;
  * The resolved position is reconciled, not merely added: the positional group that no longer applies
  * is removed, so a demotion at the identity provider takes effect on the next login. Only the two
  * positional groups on the departments mapped in this login are touched - a delegated shift manager
- * is an approval-backed, time-boxed grant and is never rewritten here.
+ * is an approval-backed, time-boxed grant and is never rewritten here. Manual position or membership
+ * changes for SSO-managed users in any mapped department are rejected by DepartmentMemberService.
  */
 final class SsoDepartmentPositions
 {

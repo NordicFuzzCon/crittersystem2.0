@@ -6,6 +6,7 @@ use App\Entity\Department;
 use App\Entity\DelegatedManagerRequest;
 use App\Entity\User;
 use App\Enum\DepartmentPosition;
+use App\Exception\SsoManagedDepartmentChangeException;
 use App\Repository\UserRepository;
 use App\Service\DelegatedManagerService;
 use App\Service\DepartmentMemberService;
@@ -22,9 +23,9 @@ use Symfony\Component\Translation\TranslatableMessage;
  * Department member actions: placing members and setting their position, delegated shift-manager
  * requests/approvals, and member removal.
  *
- * An SSO-managed user's membership belongs to the identity provider - their position is recomputed
+ * An SSO-managed user's membership partially belongs to the identity provider - their position is recomputed
  * from the claimed roles on every sign-in - so the write actions here refuse them rather than make a
- * change that silently reverts on the next login.
+ * change that silently reverts on the next login. Manual changes are allowed in departments with no SSO mapping.
  */
 #[IsGranted('ROLE_STAFF')]
 final class DepartmentMemberController extends AbstractController
@@ -49,10 +50,13 @@ final class DepartmentMemberController extends AbstractController
 
         if (!$user instanceof User || $position === null) {
             $this->addFlash('danger', new TranslatableMessage('department.flash.pick_user_position'));
-        }
-        else {
-            $this->members->setPosition($department, $user, $position);
-            $this->addFlash('success', new TranslatableMessage('department.flash.added', ['%name%' => $user->getName(), '%position%' => lcfirst($position->label())]));
+        } else {
+            try {
+                $this->members->setPosition($department, $user, $position);
+                $this->addFlash('success', new TranslatableMessage('department.flash.added', ['%name%' => $user->getName(), '%position%' => lcfirst($position->label())]));
+            } catch (SsoManagedDepartmentChangeException) {
+                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_add'));
+            }
         }
 
         return $this->back($department);
@@ -65,8 +69,12 @@ final class DepartmentMemberController extends AbstractController
         $position = DepartmentPosition::tryFrom($request->request->getString('position'));
 
         if ($this->valid($request, 'position', $department, $userId) && $position !== null) {
-            $this->members->setPosition($department, $userId, $position);
-            $this->addFlash('success', new TranslatableMessage('department.flash.now_position', ['%name%' => $userId->getName(), '%position%' => lcfirst($position->label())]));
+            try {
+                $this->members->setPosition($department, $userId, $position);
+                $this->addFlash('success', new TranslatableMessage('department.flash.now_position', ['%name%' => $userId->getName(), '%position%' => lcfirst($position->label())]));
+            } catch (SsoManagedDepartmentChangeException) {
+                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_position'));
+            }
         }
 
         return $this->back($department);
@@ -89,8 +97,12 @@ final class DepartmentMemberController extends AbstractController
     public function remove(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
         if ($this->valid($request, 'remove', $department, $userId)) {
-            $this->members->remove($department, $userId);
-            $this->addFlash('success', new TranslatableMessage('department.flash.removed', ['%name%' => $userId->getName()]));
+            try {
+                $this->members->remove($department, $userId);
+                $this->addFlash('success', new TranslatableMessage('department.flash.removed', ['%name%' => $userId->getName()]));
+            } catch (SsoManagedDepartmentChangeException) {
+                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_remove'));
+            }
         }
 
         return $this->back($department);
