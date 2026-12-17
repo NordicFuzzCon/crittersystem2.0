@@ -7,8 +7,10 @@ use App\Audit\AuditLogger;
 use App\Entity\Department;
 use App\Entity\User;
 use App\Enum\DepartmentPosition;
+use App\Exception\SsoManagedDepartmentChangeException;
 use App\Repository\GroupRepository;
 use App\Repository\UserGroupAssignmentRepository;
+use App\Service\Invite\RequestLinkService;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -19,8 +21,8 @@ use Doctrine\ORM\EntityManagerInterface;
  * unlike the delegated shift-manager grant, which expires at teardown
  * ({@see DelegatedManagerService}).
  *
- * SSO-managed users are refused: the identity provider owns their position and would overwrite any
- * change on the next login. Callers must check {@see User::isSsoManaged()} and say so in the UI.
+ * The identity provider owns SSO-managed users' memberships and positions in departments mapped
+ * from SSO groups. Manual changes are allowed in departments with no SSO mapping.
  */
 class DepartmentMemberService
 {
@@ -29,6 +31,7 @@ class DepartmentMemberService
         private readonly GroupRepository $groups,
         private readonly UserGroupAssignmentRepository $assignments,
         private readonly AuditLogger $audit,
+        private readonly RequestLinkService $requestLinks,
     ) {
     }
 
@@ -50,6 +53,8 @@ class DepartmentMemberService
 
     public function setPosition(Department $department, User $user, DepartmentPosition $position): void
     {
+        $this->assertManualChangeAllowed($department, $user);
+
         $group = $this->groups->findOneBySlug($position->groupSlug());
         if ($group === null) {
             return;
@@ -83,6 +88,8 @@ class DepartmentMemberService
     /** Drop every department-scoped assignment the user holds here, whatever the group. */
     public function remove(Department $department, User $user): void
     {
+        $this->assertManualChangeAllowed($department, $user);
+
         foreach ($this->assignments->findActiveByDepartment($department) as $assignment) {
             if ($assignment->getUser()->getId() === $user->getId()) {
                 $this->em->remove($assignment);
@@ -95,5 +102,12 @@ class DepartmentMemberService
             'resourceId' => $department->getId(),
             'details' => ['removed' => $user->getId()],
         ]);
+    }
+
+    private function assertManualChangeAllowed(Department $department, User $user): void
+    {
+        if ($user->isSsoManaged() && $this->requestLinks->isSsoManaged($department)) {
+            throw new SsoManagedDepartmentChangeException();
+        }
     }
 }

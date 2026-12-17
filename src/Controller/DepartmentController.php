@@ -9,6 +9,7 @@ use App\Repository\DelegatedManagerRequestRepository;
 use App\Repository\UserRepository;
 use App\Service\ContactMethodResolver;
 use App\Service\DepartmentService;
+use App\Service\Invite\RequestLinkService;
 use App\Service\UserSearchResultFormatter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -31,6 +32,7 @@ final class DepartmentController extends AbstractController
         private readonly DelegatedManagerRequestRepository $delegatedRequests,
         private readonly ContactMethodResolver $contacts,
         private readonly UserRepository $users,
+        private readonly RequestLinkService $requestLinks,
     ) {
     }
 
@@ -111,6 +113,7 @@ final class DepartmentController extends AbstractController
             'contactMethods' => $contactMethods,
             'pending' => $this->delegatedRequests->findPendingByDepartment($department),
             'positions' => DepartmentPosition::cases(),
+            'ssoManagedDepartment' => $this->requestLinks->isSsoManaged($department),
         ]);
     }
 
@@ -133,7 +136,7 @@ final class DepartmentController extends AbstractController
 
         $matches = array_filter(
             $this->users->searchByName($q),
-            static fn (User $user): bool => !isset($seen[$user->getId()]) && !$user->isSsoManaged(),
+            static fn (User $user): bool => !isset($seen[$user->getId()]),
         );
 
         return new JsonResponse($formatter->results($matches));

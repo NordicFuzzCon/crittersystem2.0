@@ -35,6 +35,8 @@ final class PrivilegeCatalog
      */
     public const SCOPED = [
         'department:manage',
+        'department:member:manage',
+        'delegated:approve',
         'shift:manage',
         'shift:assign',
         'assignment:manage',

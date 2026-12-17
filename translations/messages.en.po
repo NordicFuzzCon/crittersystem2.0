@@ -1496,6 +1496,15 @@ msgstr "SSO-provisioned positions are set by the identity provider."
 msgid "department.flash.sso_remove"
 msgstr "SSO-provisioned memberships cannot be removed here."
 
+msgid "department.flash.cannot_change_own_position"
+msgstr "You cannot change your own position."
+
+msgid "department.flash.cannot_remove_own_membership"
+msgstr "You can not remove your own membership."
+
+msgid "department.flash.cannot_decide_own_delegated_request"
+msgstr "You can not decide your own delegated request."
+
 msgid "department.index.empty.message"
 msgstr "No departments are visible to you."
 

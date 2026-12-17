@@ -6,6 +6,7 @@ use App\Entity\Department;
 use App\Entity\DelegatedManagerRequest;
 use App\Entity\User;
 use App\Enum\DepartmentPosition;
+use App\Exception\SsoManagedDepartmentChangeException;
 use App\Repository\UserRepository;
 use App\Service\DelegatedManagerService;
 use App\Service\DepartmentMemberService;
@@ -22,9 +23,9 @@ use Symfony\Component\Translation\TranslatableMessage;
  * Department member actions: placing members and setting their position, delegated shift-manager
  * requests/approvals, and member removal.
  *
- * An SSO-managed user's membership belongs to the identity provider - their position is recomputed
+ * An SSO-managed user's membership partially belongs to the identity provider - their position is recomputed
  * from the claimed roles on every sign-in - so the write actions here refuse them rather than make a
- * change that silently reverts on the next login.
+ * change that silently reverts on the next login. Manual changes are allowed in departments with no SSO mapping.
  */
 #[IsGranted('ROLE_STAFF')]
 final class DepartmentMemberController extends AbstractController
@@ -37,7 +38,7 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/members/add', name: 'app_department_add_member', methods: ['POST'], requirements: ['id' => Requirement::UUID])]
-    #[IsGranted('department:member:manage')]
+    #[IsGranted('department:member:manage', subject: 'department')]
     public function add(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, Request $request): Response
     {
         if (!$this->isCsrfTokenValid('addmember'.$department->getId(), (string) $request->request->get('_token'))) {
@@ -49,28 +50,38 @@ final class DepartmentMemberController extends AbstractController
 
         if (!$user instanceof User || $position === null) {
             $this->addFlash('danger', new TranslatableMessage('department.flash.pick_user_position'));
-        } elseif ($user->isSsoManaged()) {
-            $this->addFlash('danger', new TranslatableMessage('department.flash.sso_add'));
+        } elseif ($user->getId() === $this->getUser()->getId() && !$this->isGranted('ROLE_ADMIN')) {
+            $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_change_own_position'));
         } else {
-            $this->members->setPosition($department, $user, $position);
-            $this->addFlash('success', new TranslatableMessage('department.flash.added', ['%name%' => $user->getName(), '%position%' => lcfirst($position->label())]));
+            try {
+                $this->members->setPosition($department, $user, $position);
+                $this->addFlash('success', new TranslatableMessage('department.flash.added', ['%name%' => $user->getName(), '%position%' => lcfirst($position->label())]));
+            } catch (SsoManagedDepartmentChangeException) {
+                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_add'));
+            }
         }
 
         return $this->back($department);
     }
 
     #[Route('/departments/{id}/members/{userId}/position', name: 'app_department_set_position', methods: ['POST'], requirements: ['id' => Requirement::UUID, 'userId' => Requirement::UUID])]
-    #[IsGranted('department:member:manage')]
+    #[IsGranted('department:member:manage', subject: 'department')]
     public function setPosition(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
         $position = DepartmentPosition::tryFrom($request->request->getString('position'));
 
+        // If the user is not an admin, they cannot change their own position. This is a security measure to prevent privilege escalation.
+        if ($userId->getId() === $this->getUser()->getId() && !$this->isGranted('ROLE_ADMIN')) {
+            $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_change_own_position'));
+            return $this->back($department);
+        }
+
         if ($this->valid($request, 'position', $department, $userId) && $position !== null) {
-            if ($userId->isSsoManaged()) {
-                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_position'));
-            } else {
+            try {
                 $this->members->setPosition($department, $userId, $position);
                 $this->addFlash('success', new TranslatableMessage('department.flash.now_position', ['%name%' => $userId->getName(), '%position%' => lcfirst($position->label())]));
+            } catch (SsoManagedDepartmentChangeException) {
+                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_position'));
             }
         }
 
@@ -78,7 +89,7 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/members/{userId}/request-delegated', name: 'app_department_request_delegated', methods: ['POST'], requirements: ['id' => Requirement::UUID, 'userId' => Requirement::UUID])]
-    #[IsGranted('shift:manage')]
+    #[IsGranted('shift:manage', subject: 'department')]
     public function requestDelegated(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
         if ($this->valid($request, 'reqdel', $department, $userId)) {
@@ -90,15 +101,21 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/members/{userId}/remove', name: 'app_department_remove_member', methods: ['POST'], requirements: ['id' => Requirement::UUID, 'userId' => Requirement::UUID])]
-    #[IsGranted('department:member:manage')]
+    #[IsGranted('department:member:manage', subject: 'department')]
     public function remove(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
+        // If the user is not an admin, they cannot remove their own membership. This is a security measure to prevent privilege escalation.
+        if ($userId->getId() === $this->getUser()->getId() && !$this->isGranted('ROLE_ADMIN')) {
+            $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_remove_own_membership'));
+            return $this->back($department);
+        }
+
         if ($this->valid($request, 'remove', $department, $userId)) {
-            if ($userId->isSsoManaged()) {
-                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_remove'));
-            } else {
+            try {
                 $this->members->remove($department, $userId);
                 $this->addFlash('success', new TranslatableMessage('department.flash.removed', ['%name%' => $userId->getName()]));
+            } catch (SsoManagedDepartmentChangeException) {
+                $this->addFlash('danger', new TranslatableMessage('department.flash.sso_remove'));
             }
         }
 
@@ -106,9 +123,15 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/delegated/{reqId}/{decision<approve|reject>}', name: 'app_department_delegated_decide', methods: ['POST'], requirements: ['id' => Requirement::UUID, 'reqId' => Requirement::UUID])]
-    #[IsGranted('delegated:approve')]
+    #[IsGranted('delegated:approve', subject: 'department')]
     public function decide(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['reqId' => 'uuid'])] DelegatedManagerRequest $reqId, string $decision, Request $request): Response
     {
+        // If the user is not an admin, they cannot approve or reject their own delegated request. This is a security measure to prevent privilege escalation.
+        if ($reqId->getSubject()->getId() === $this->getUser()->getId() && !$this->isGranted('ROLE_ADMIN')) {
+            $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_decide_own_delegated_request'));
+            return $this->back($department);
+        }
+
         if ($this->isCsrfTokenValid('delegated'.$reqId->getId(), (string) $request->request->get('_token'))
             && $reqId->getDepartment()->getId() === $department->getId()) {
             if ($decision === 'approve') {
