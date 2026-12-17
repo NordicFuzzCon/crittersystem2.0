@@ -94,6 +94,35 @@ final class UserManagementTest extends DatabaseWebTestCase
         self::assertNull($this->em->getRepository(User::class)->findOneBy(['name' => 'manager-invite']));
     }
 
+    public function testInfoDeskAndSubAdminRemainAvailableForGlobalAssignment(): void
+    {
+        $infoDesk = new Group('Info Desk', 'info-desk', 'ROLE_STAFF');
+        $boardView = new Privilege('board:view');
+        $infoDesk->addPrivilege($boardView);
+        $subAdmin = new Group('Sub Admin', 'sub-admin', 'ROLE_SUBADMIN');
+        $shiftManage = new Privilege('shift:manage');
+        $subAdmin->addPrivilege($shiftManage);
+        $this->em->persist($boardView);
+        $this->em->persist($shiftManage);
+        $this->em->persist($infoDesk);
+        $this->em->persist($subAdmin);
+        $target = $this->makeUser('role-target', null, []);
+
+        $this->client->loginUser($this->makeUser('role-editor', null, ['user:view', 'user:edit', 'user:promote']));
+        $this->client->request('GET', '/manage/users/'.$target->getUuid().'/edit');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('input[name="groups[]"][value="'.$infoDesk->getUuid().'"]');
+        self::assertSelectorNotExists('input[name="groups[]"][value="'.$subAdmin->getUuid().'"]');
+
+        $this->client->loginUser($this->makeUser('role-admin', 'ROLE_ADMIN', ['global:admin']));
+        $this->client->request('GET', '/manage/users/'.$target->getUuid().'/edit');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('input[name="groups[]"][value="'.$infoDesk->getUuid().'"]');
+        self::assertSelectorExists('input[name="groups[]"][value="'.$subAdmin->getUuid().'"]');
+    }
+
     public function testEditingScopedDepartmentManagerDoesNotWidenPlannerAccess(): void
     {
         $department = new Department('Logistics', 'logistics');

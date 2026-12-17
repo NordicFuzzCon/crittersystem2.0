@@ -346,7 +346,7 @@ final class UserController extends AbstractController
         $all = $this->groups->findBy([], ['name' => 'ASC']);
         $editable = array_values(array_filter(
             $all,
-            fn (Group $group): bool => !$this->hasDepartmentScopedPrivileges($group)
+            fn (Group $group): bool => !$this->requiresDepartmentScope($group)
                 || ($target !== null && $target->hasUnscopedGroup($group)),
         ));
         if ($this->isGranted('global:admin')) {
@@ -359,8 +359,14 @@ final class UserController extends AbstractController
         ));
     }
 
-    private function hasDepartmentScopedPrivileges(Group $group): bool
+    private function requiresDepartmentScope(Group $group): bool
     {
+        // These groups are intentionally global despite containing scoped permissions.
+        if ($group->getSlug() === 'info-desk'
+            || \in_array($group->getRole(), ['ROLE_ADMIN', 'ROLE_SUBADMIN'], true)) {
+            return false;
+        }
+
         foreach ($group->getPrivileges() as $privilege) {
             if (PrivilegeCatalog::isScoped($privilege->getName())) {
                 return true;
@@ -402,7 +408,7 @@ final class UserController extends AbstractController
         $globallyAssignableByUuid = [];
         foreach ($this->assignableGroups($user) as $g) {
             $assignableByUuid[(string) $g->getUuid()] = $g;
-            if (!$this->hasDepartmentScopedPrivileges($g)) {
+            if (!$this->requiresDepartmentScope($g)) {
                 $globallyAssignableByUuid[(string) $g->getUuid()] = $g;
             }
         }
