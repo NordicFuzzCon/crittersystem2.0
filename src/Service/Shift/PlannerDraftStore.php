@@ -51,6 +51,80 @@ final class PlannerDraftStore
         ?User $author = null,
         ?string $title = null,
         ?string $description = null,
+        ?bool $requireCheckin = false,
+        ?string $url = null
+    ): Shift {
+        $shift = $this->createDraftWithoutFlush(
+            $department,
+            $startsAt,
+            $endsAt,
+            $audience,
+            $task,
+            $location,
+            $author,
+            $title,
+            $description,
+            $requireCheckin,
+            $url
+        );
+
+        $this->em->flush();
+
+        $this->live->staffingChanged($shift);
+
+        return $shift;
+    }
+
+    /**
+     * Duplicate a shift, creating a new draft shift with the same basic details, omitting entries, shift matrix positions and group membership. 
+     */
+    public function duplicate(
+        Shift $shift,
+        ?User $author = null
+    ): Shift {
+      return $this->em->wrapInTransaction(function () use ($shift, $author): Shift {
+        $this->assertInterval($shift->getStartsAt(), $shift->getEndsAt());
+
+        $duplicate = $this->createDraftWithoutFlush(
+            $shift->getDepartment(),
+            $shift->getStartsAt(),
+            $shift->getEndsAt(),
+            $shift->getAudience(),
+            $shift->getShiftTask(),
+            $shift->getLocation(),
+            $author ?? $shift->getCreatedBy(),
+            $shift->getTitle(),
+            $shift->getDescription(),
+            $shift->isRequireCheckin(),
+            $shift->getUrl()
+        );
+
+        foreach ($shift->getNeededVolunteerTypes() as $need) {
+          $new = new NeededVolunteerType($need->getVolunteerType(), $need->getCount());
+          $duplicate->addNeededVolunteerType($new);
+          $this->em->persist($new);
+        }
+
+        $this->em->flush();
+
+        $this->live->staffingChanged($duplicate);
+
+        return $duplicate;
+      });
+    }
+
+    private function createDraftWithoutFlush(
+        Department $department,
+        \DateTimeImmutable $startsAt,
+        \DateTimeImmutable $endsAt,
+        ShiftAudience $audience = ShiftAudience::PUBLIC_VOLUNTEER,
+        ?ShiftTask $task = null,
+        ?Location $location = null,
+        ?User $author = null,
+        ?string $title = null,
+        ?string $description = null,
+        ?bool $requireCheckin = false,
+        ?string $url = null
     ): Shift {
         $this->assertInterval($startsAt, $endsAt);
         $this->assertTitle($title);
@@ -65,15 +139,14 @@ final class PlannerDraftStore
             ->setAudience($audience)
             ->setState(ShiftState::DRAFT)
             ->setShiftTask($task)
-            ->setLocation($location);
+            ->setLocation($location)
+            ->setRequireCheckin($requireCheckin ?? false)
+            ->setUrl($url);
         if ($author !== null) {
             $shift->setCreatedBy($author)->setUpdatedBy($author);
         }
 
         $this->em->persist($shift);
-        $this->em->flush();
-
-        $this->live->staffingChanged($shift);
 
         return $shift;
     }
@@ -95,10 +168,12 @@ final class PlannerDraftStore
         ?Location $location = null,
         ?User $author = null,
         ?string $title = null,
+        ?bool $requireCheckin = false,
+        ?string $url = null
     ): array {
         $shifts = [];
         foreach ($this->consolidateIntervals($intervals) as [$start, $end]) {
-            $shifts[] = $this->createDraft($department, $start, $end, $audience, $task, $location, $author, $title);
+            $shifts[] = $this->createDraft($department, $start, $end, $audience, $task, $location, $author, $title, $requireCheckin, $url);
         }
 
         return $shifts;

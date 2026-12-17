@@ -245,17 +245,17 @@ final class ShiftBrowseTest extends DatabaseWebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextNotContains('body', 'Tomorrow Only');
-        self::assertSelectorTextContains('body', 'No shifts');
+        self::assertSelectorTextContains('body', 'No tasks');
     }
 
     public function testTheShiftDetailPageRenders(): void
     {
-        $shift = $this->scenario->shift('Detailed Shift', 'tomorrow 16:00');
+        $shift = $this->scenario->shift('Detailed Task', 'tomorrow 16:00');
         $this->client->loginUser($this->scenario->user(memberOf: $this->scenario->type));
 
         $this->client->request('GET', '/shifts/'.$shift->getUuid());
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('body', 'Detailed Shift');
+        self::assertSelectorTextContains('body', 'Detailed Task');
     }
 }

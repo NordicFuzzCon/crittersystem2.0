@@ -98,6 +98,12 @@
     </a>
   {% endif %}
 
+  <form method="post" action="{{ path('app_manage_shifts_planner_duplicate', {id: shift.uuid}) }}"
+        class="mt-2" data-controller="planner-form">
+    <input type="hidden" name="_token" value="{{ csrf_token('planner_edit') }}">
+    <button type="submit" class="btn btn-outline-primary w-100" data-action="planner-form#submit">{{ 'planner.action.duplicate_shift'|trans }}</button>
+  </form>
+
   <form method="post" action="{{ path('app_manage_shifts_planner_delete', {id: shift.uuid}) }}"
         class="mt-2" data-controller="planner-form" data-planner-form-confirm-value="{{ 'planner.confirm.delete_shift'|trans }}">
     <input type="hidden" name="_token" value="{{ csrf_token('planner_edit') }}">

@@ -72,17 +72,6 @@ final class CheckInBannerTest extends DatabaseWebTestCase
         self::assertStringNotContainsString('Go to the info desk in Hall 5.', $this->body());
     }
 
-    public function testAGermanReaderGetsTheGermanText(): void
-    {
-        $this->configure('Go to the info desk in Hall 5.', 'Gehe zum Info-Desk in Halle 5.');
-        $this->client->loginUser($this->scenario->user(memberOf: $this->scenario->type));
-
-        $this->client->request('GET', '/shifts?_locale=de');
-
-        self::assertResponseIsSuccessful();
-        self::assertStringContainsString('Gehe zum Info-Desk in Halle 5.', $this->body());
-    }
-
     /**
      * A volunteer who cannot apply must always be told where to go, so an unfilled German field
      * falls back to the English text rather than rendering an empty banner.

@@ -44,7 +44,7 @@ final class OperationalStatusControllerTest extends DatabaseWebTestCase
         $this->client->request('GET', '/status');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.nav-status-label', 'No Shifts');
+        self::assertSelectorTextContains('.nav-status-label', 'No Tasks');
     }
 
     public function testSetAndClearFreeToHelp(): void
