@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Service\DigitalIdService;
 use App\Service\QrCodeGenerator;
+use App\Service\ProfileAccessService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,6 +25,7 @@ final class DigitalIdController extends AbstractController
         private readonly DigitalIdService $service,
         private readonly QrCodeGenerator $qr,
         private readonly UrlGeneratorInterface $urls,
+        private readonly ProfileAccessService $profileAccess
     ) {
     }
 
@@ -102,6 +104,12 @@ final class DigitalIdController extends AbstractController
             return $this->render('digital_id/verify_error.html.twig', [], new Response('', Response::HTTP_NOT_FOUND));
         }
 
-        return $this->render('digital_id/verify.html.twig', ['user' => $record->getUser()]);
+        $user = $record->getUser();
+        $currentUser = $this->getUser();
+
+        return $this->render('digital_id/verify.html.twig', [
+          'user' => $user,
+          'canViewProfile' => $user && $currentUser ? $this->profileAccess->canView($currentUser, $user) : false
+        ]);
     }
 }
