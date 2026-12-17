@@ -23,10 +23,10 @@ enum ShiftAudience: string
     public function label(): string
     {
         return match ($this) {
-            self::PUBLIC_VOLUNTEER => 'Public volunteer shift',
-            self::ALL_STAFF => 'All-staff shift',
-            self::DEPARTMENT_STAFF => 'Department-staff shift',
-            self::INVITE_ONLY => 'Invite-only staff shift',
+            self::PUBLIC_VOLUNTEER => 'SOUP task',
+            self::ALL_STAFF => 'STEW task',
+            self::DEPARTMENT_STAFF => 'Department specific STEW task',
+            self::INVITE_ONLY => 'Invite-only STEW task',
         };
     }
 
