@@ -304,3 +304,7 @@ span[data-role=links] {
     flex-direction: row;
     gap: 0.5rem;
 }
+
+.mr-auto {
+  margin-right: auto;
+}

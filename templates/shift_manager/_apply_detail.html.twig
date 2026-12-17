@@ -100,8 +100,16 @@
   </div>
 </div>
 
-<div class="modal-footer justify-content-between">
-  <button type="button" class="btn btn-link" data-bs-dismiss="modal">{{ 'common.action.close'|trans }}</button>
+<div class="modal-footer">
+  <button type="button" class="btn btn-link mr-auto" data-bs-dismiss="modal">{{ 'common.action.close'|trans }}</button>
+
+  {% if is_granted('shift:view') %}
+    <a href="{{ path('app_shift_show', {'id': shift.uuid}) }}" class="btn btn-outline-primary">{{ 'shift_manager.apply.detail.view_shift'|trans }}</a>
+  {% endif %}
+
+  {% if is_granted('shift:manage', shift) %}
+    <a href="{{ path('app_manage_shift_needs', {'id': shift.uuid}) }}" class="btn btn-outline-primary">{{ 'shift_manager.apply.detail.manage_needs'|trans }}</a>
+  {% endif %}
 
   {% if detail.status == 'signed_up' %}
     <form method="post" action="{{ path('app_manage_shifts_apply_cancel', {id: shift.uuid}|merge(filters)) }}"
@@ -113,6 +121,7 @@
       <input type="hidden" name="_token" value="{{ csrf_token('cancel' ~ shift.id) }}">
       <button class="btn btn-outline-danger">{{ 'shift_manager.apply.detail.cancel_application'|trans }}</button>
     </form>
+
   {% elseif detail.canApply %}
     <form method="post" action="{{ path('app_manage_shifts_apply_do', {id: shift.uuid}|merge(filters)) }}"
           data-turbo="false" class="d-flex flex-wrap align-items-center gap-2">
