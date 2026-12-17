@@ -43,6 +43,9 @@
         </div>
 
         <div>
+          {% if is_granted('user:locate') %}
+            <a href="{{ path('app_backstage_distribute_user', {'id': u.uuid}) }}" class="btn btn-outline-primary">{{ 'profile.header.view_backstage'|trans }}</a>
+          {% endif %}
           {% if isSelf %}
             <a href="{{ path('app_settings') }}" class="btn btn-outline-secondary">{{ 'ui.user_menu.settings'|trans }}</a>
           {% endif %}

@@ -68,11 +68,16 @@ final class ShiftDossierPresenter
     {
         $department = $shift->getDepartment();
         $privileged = $this->isPrivileged($shift, $viewer);
+        $staffing = $this->eligibility->availability($shift);
+        $staffingTotals = array_reduce($staffing, static fn (array $carry, array $item): array => [
+            'needed' => $carry['needed'] + $item['needed'],
+            'assigned' => $carry['assigned'] + $item['assigned'],
+        ], ['needed' => 0, 'assigned' => 0]);
 
         return [
             'shift' => $shift,
             'privileged' => $privileged,
-            'staffing' => $this->eligibility->availability($shift),
+            'staffing' => $staffing,
             'siblings' => $this->groups->isFullyVisibleTo($shift, $viewer) ? $this->groups->siblingsOf($shift) : [],
             'roster' => $privileged ? $this->roster($shift) : [],
             'managers' => $privileged && $department !== null ? $this->contacts->managersOf($department) : [],
@@ -82,6 +87,8 @@ final class ShiftDossierPresenter
             'canEditShift' => $department !== null && $this->security->isGranted('shift:manage', $department),
             'canMarkNoShow' => $privileged && $this->security->isGranted('shift:manage', $shift),
             'canViewDepartment' => $department !== null && $this->canReachDepartmentPage($department),
+            'canCopyShift' => $department !== null && $privileged,
+            'shiftAmountNeeded' => $staffingTotals['needed'] > 0 ? sprintf('%d / %d', $staffingTotals['assigned'], $staffingTotals['needed']) : null,
         ];
     }
 
