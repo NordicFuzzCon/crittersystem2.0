@@ -650,7 +650,18 @@ final class PlannerController extends AbstractController
             return $this->fail('Invalid token.', 419);
         }
 
-        $this->drafts->duplicate($shift, $this->user());
+        try {
+          $this->drafts->duplicate($shift, $this->user());
+        } catch (\InvalidArgumentException $e) {
+            return $this->fail($e->getMessage());
+        } catch (\Exception $e) {
+            $this->logger->error('Duplicating a draft shift failed: {reason}', [
+                'reason' => $e->getMessage(),
+                'exception' => $e,
+            ]);
+
+            return $this->fail('The shift could not be duplicated. Please try again.', 500);
+        }
 
         return new JsonResponse(['ok' => true]);
     }
