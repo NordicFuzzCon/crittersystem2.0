@@ -292,6 +292,10 @@ final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
         $departmentBId = $departmentB->getId();
         $before = $this->assignmentSnapshot($departmentB);
 
+        $departmentPage = $this->client->request('GET', $departmentBUrl);
+        self::assertResponseIsSuccessful();
+        self::assertCount(0, $departmentPage->filter('form[action$="/members/add"]'));
+
         $this->client->request('GET', $departmentAUrl.'/assignable-search?q=department');
         self::assertResponseIsSuccessful('the fixture manager has permission in department A');
 
@@ -341,6 +345,25 @@ final class DepartmentMemberAssignmentTest extends DatabaseWebTestCase
         $reloadedDepartmentB = $this->em->getRepository(Department::class)->find($departmentBId);
         self::assertInstanceOf(Department::class, $reloadedDepartmentB);
         self::assertSame($before, $this->assignmentSnapshot($reloadedDepartmentB));
+    }
+
+    public function testDepartmentManagerCannotPromoteThemselvesThroughAddMember(): void
+    {
+        $manager = $this->scopedManager();
+        $this->positions()->setPosition($this->department, $manager, DepartmentPosition::STAFF);
+        $this->client->loginUser($manager);
+
+        $action = $this->showUrl().'/members/add';
+        $this->client->request('POST', $action, [
+            '_token' => $this->token($action),
+            'user' => $manager->getUuid(),
+            'position' => DepartmentPosition::MANAGER->value,
+        ]);
+
+        self::assertResponseRedirects($this->showUrl());
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('body', 'You cannot change your own position.');
+        self::assertSame(DepartmentPosition::STAFF, $this->positions()->positionOf($this->department, $manager));
     }
 
     public function testDepartmentAssignableSearchIsScopedToManagersDepartment(): void

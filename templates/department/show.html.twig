@@ -11,9 +11,9 @@
     actions: [{label: 'department.show.action.back'|trans, href: path('app_departments'), class: 'btn btn-outline-secondary'}]
   }) }}
 
-  {% set canManage = is_granted('department:member:manage') %}
-  {% set canApprove = is_granted('delegated:approve') %}
-  {% set canRequest = is_granted('shift:manage') %}
+  {% set canManage = is_granted('department:member:manage', department) %}
+  {% set canApprove = is_granted('delegated:approve', department) %}
+  {% set canRequest = is_granted('shift:manage', department) %}
 
   {% if canApprove and pending is not empty %}
     {{ d.card_start('department.show.card.pending'|trans, {class: 'mb-3 border-warning', bodyClass: ''}) }}

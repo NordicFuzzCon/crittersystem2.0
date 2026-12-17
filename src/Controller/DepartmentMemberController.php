@@ -50,6 +50,8 @@ final class DepartmentMemberController extends AbstractController
 
         if (!$user instanceof User || $position === null) {
             $this->addFlash('danger', new TranslatableMessage('department.flash.pick_user_position'));
+        } elseif ($user->getId() === $this->getUser()->getId() && !$this->isGranted('ROLE_ADMIN')) {
+            $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_change_own_position'));
         } else {
             try {
                 $this->members->setPosition($department, $user, $position);
@@ -69,7 +71,7 @@ final class DepartmentMemberController extends AbstractController
         $position = DepartmentPosition::tryFrom($request->request->getString('position'));
 
         // If the user is not an admin, they cannot change their own position. This is a security measure to prevent privilege escalation.
-        if ($userId === $this->getUser() && !$this->isGranted('ROLE_ADMIN')) {
+        if ($userId->getId() === $this->getUser()->getId() && !$this->isGranted('ROLE_ADMIN')) {
             $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_change_own_position'));
             return $this->back($department);
         }
@@ -87,7 +89,7 @@ final class DepartmentMemberController extends AbstractController
     }
 
     #[Route('/departments/{id}/members/{userId}/request-delegated', name: 'app_department_request_delegated', methods: ['POST'], requirements: ['id' => Requirement::UUID, 'userId' => Requirement::UUID])]
-    #[IsGranted('shift:manage')]
+    #[IsGranted('shift:manage', subject: 'department')]
     public function requestDelegated(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
         if ($this->valid($request, 'reqdel', $department, $userId)) {
@@ -103,7 +105,7 @@ final class DepartmentMemberController extends AbstractController
     public function remove(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['userId' => 'uuid'])] User $userId, Request $request): Response
     {
         // If the user is not an admin, they cannot remove their own membership. This is a security measure to prevent privilege escalation.
-        if ($userId === $this->getUser() && !$this->isGranted('ROLE_ADMIN')) {
+        if ($userId->getId() === $this->getUser()->getId() && !$this->isGranted('ROLE_ADMIN')) {
             $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_remove_own_membership'));
             return $this->back($department);
         }
@@ -125,7 +127,7 @@ final class DepartmentMemberController extends AbstractController
     public function decide(#[MapEntity(mapping: ['id' => 'uuid'])] Department $department, #[MapEntity(mapping: ['reqId' => 'uuid'])] DelegatedManagerRequest $reqId, string $decision, Request $request): Response
     {
         // If the user is not an admin, they cannot approve or reject their own delegated request. This is a security measure to prevent privilege escalation.
-        if ($reqId->getUser() === $this->getUser() && !$this->isGranted('ROLE_ADMIN')) {
+        if ($reqId->getSubject()->getId() === $this->getUser()->getId() && !$this->isGranted('ROLE_ADMIN')) {
             $this->addFlash('danger', new TranslatableMessage('department.flash.cannot_decide_own_delegated_request'));
             return $this->back($department);
         }
