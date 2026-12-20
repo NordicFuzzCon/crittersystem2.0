@@ -131,7 +131,7 @@
                                 {% if is_granted('volunteertype:view') %}{{ nav.nav_item('ui.nav.volunteer_types'|trans, 'app_membership_index', {icon: 'puzzle'}) }}{% endif %}
                                 {% if is_granted('location:view') %}{{ nav.nav_item('ui.nav.locations'|trans, 'app_locations', {icon: 'map-pin', exact: false}) }}{% endif %}
                                 {% if is_granted('call:respond') %}{{ nav.nav_item('ui.nav.bounty_board'|trans, 'app_bounty_board', {icon: 'award', exact: false}) }}{% endif %}
-                                {% if is_granted('message:use') %}
+                                {% if chat_enabled() and is_granted('message:use') %}
                                     {% if is_granted('ROLE_STAFF') %}
                                         {{ nav.nav_item('ui.nav.messages'|trans, 'app_messages_index', {icon: 'mail', exact: false}) }}
                                     {% else %}
